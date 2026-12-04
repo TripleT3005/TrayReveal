@@ -4,7 +4,9 @@
 #endif
 #define AppName "TrayReveal"
 #define AppExe "TrayReveal.exe"
-#define AppUrl "https://github.com/TripleT3005/TrayReveal"
+#ifndef AppUrl
+  #error Pass the repository URL from Cargo.toml with /DAppUrl=...
+#endif
 
 ; Setup
 [Setup]

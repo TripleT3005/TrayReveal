@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.90"
 description = "Keeps Windows 11 tray icons visible by showing new notification area icons automatically"
 license = "MIT"
+repository = "https://github.com/TripleT3005/TrayReveal"
 publish = false
 
 [dependencies]
