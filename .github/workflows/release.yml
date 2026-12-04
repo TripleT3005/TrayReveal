@@ -139,7 +139,7 @@ jobs:
     with:
       title: TrayReveal ${{ needs.version.outputs.version }}
       version: ${{ needs.version.outputs.version }}
-      tag: v${{ needs.version.outputs.version }}
+      tag: ${{ needs.version.outputs.tag }}
       changelog: CHANGELOG.md
       page: trayreveal
     secrets:

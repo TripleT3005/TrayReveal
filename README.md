@@ -25,7 +25,7 @@ Download one of the files from [Releases](../../releases):
 - **Installer** `TrayReveal-<version>-windows-x64-setup.exe` – installs for the current user (default, no administrator rights) or for all users, adds a Start menu entry and optionally starts TrayReveal with Windows. It can be removed under Settings → Apps.
 - **Portable** `TrayReveal-<version>-windows-x64.zip` – extract it to any folder and start `TrayReveal.exe`. Keep the `lang` folder next to the program.
 
-The program is not signed, so SmartScreen may warn on the first start: "More info" → "Run anyway". Each file has a `.sha256` file to verify the download, and the release notes link a VirusTotal scan. Changes are listed in the [changelog](CHANGELOG.md).
+The program is not signed, so SmartScreen may warn on the first start: "More info" → "Run anyway". Each file has a `.sha256` file to verify the download, and the release notes link a VirusTotal scan. From version 1.1.5 on, each file also has a build provenance attestation showing that GitHub Actions built it from this repository; check it with `gh attestation verify FILE --repo TripleT3005/TrayReveal`. Changes are listed in the [changelog](CHANGELOG.md).
 
 #### Installer parameters
 The installer accepts the usual Inno Setup parameters, e.g. for a silent installation:
@@ -137,7 +137,7 @@ Eine der Dateien unter [Releases](../../releases) herunterladen:
 - **Installer** `TrayReveal-<Version>-windows-x64-setup.exe` – installiert für den aktuellen Benutzer (Standard, ohne Administratorrechte) oder für alle Benutzer, legt einen Startmenü-Eintrag an und startet TrayReveal auf Wunsch mit Windows. Entfernen lässt es sich unter Einstellungen → Apps.
 - **Portabel** `TrayReveal-<Version>-windows-x64.zip` – in einen beliebigen Ordner entpacken und `TrayReveal.exe` starten. Der Ordner `lang` bleibt neben dem Programm.
 
-Das Programm ist nicht signiert, deshalb warnt SmartScreen beim ersten Start eventuell: „Weitere Informationen“ → „Trotzdem ausführen“. Zu jeder Datei gibt es eine `.sha256`-Datei zum Prüfen des Downloads, und die Release-Notizen verlinken einen VirusTotal-Scan. Änderungen stehen im [Changelog](CHANGELOG.md).
+Das Programm ist nicht signiert, deshalb warnt SmartScreen beim ersten Start eventuell: „Weitere Informationen“ → „Trotzdem ausführen“. Zu jeder Datei gibt es eine `.sha256`-Datei zum Prüfen des Downloads, und die Release-Notizen verlinken einen VirusTotal-Scan. Ab Version 1.1.5 hat jede Datei zusätzlich einen Herkunftsnachweis, der zeigt, dass GitHub Actions sie aus diesem Repository gebaut hat; prüfen mit `gh attestation verify DATEI --repo TripleT3005/TrayReveal`. Änderungen stehen im [Changelog](CHANGELOG.md).
 
 #### Installer-Parameter
 Der Installer versteht die üblichen Inno-Setup-Parameter, z. B. für eine stille Installation:
