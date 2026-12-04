@@ -102,6 +102,8 @@ pub fn show(window: HWND, model: &MenuModel) -> Option<u32> {
     let mut point = POINT { x: 0, y: 0 };
     let command = unsafe {
         GetCursorPos(&raw mut point);
+        // Without the foreground window and the posted WM_NULL, a tray menu does not close
+        // when the user clicks elsewhere (documented in the TrackPopupMenu remarks).
         SetForegroundWindow(window);
         let command = TrackPopupMenu(
             menu.0,
@@ -273,6 +275,7 @@ fn append(menu: &Menu, flags: u32, id: u32, text: &str) {
 fn append_submenu(menu: &Menu, submenu: Menu, text: &str) {
     let text = to_wide(&escape(text));
     let handle = submenu.0;
+    // The parent menu owns and destroys the submenu from now on.
     mem::forget(submenu);
     unsafe {
         AppendMenuW(menu.0, MF_POPUP, handle as usize, text.as_ptr());

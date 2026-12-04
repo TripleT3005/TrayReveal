@@ -80,6 +80,7 @@ fn fetch_latest() -> Option<Release> {
     let version = json_string(&body, "tag_name")?;
     let version = version.strip_prefix('v').unwrap_or(&version).to_owned();
     let url = json_string(&body, "html_url")
+        // Only links to this repository's releases are opened, whatever the response contains.
         .filter(|url| url.starts_with(RELEASE_URL_PREFIX))
         .unwrap_or_else(|| RELEASES_URL.to_owned());
     Some(Release { version, url })
