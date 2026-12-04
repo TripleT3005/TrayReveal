@@ -18,10 +18,11 @@ use crate::wide::to_wide;
 
 // Constants
 const HOST: &str = "api.github.com";
-const PATH: &str = "/repos/TripleT3005/TrayReveal/releases/latest";
+const GITHUB_PREFIX: &str = "https://github.com/";
+const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 const ACCEPT_HEADER: &str = "Accept: application/vnd.github+json";
-pub const RELEASES_URL: &str = "https://github.com/TripleT3005/TrayReveal/releases/latest";
-const RELEASE_URL_PREFIX: &str = "https://github.com/TripleT3005/TrayReveal/releases/";
+pub const RELEASES_URL: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/releases/latest");
+const RELEASE_URL_PREFIX: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/releases/");
 const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 const FIRST_DELAY: Duration = Duration::from_secs(60);
 const INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
@@ -108,7 +109,7 @@ fn request() -> Option<String> {
         return None;
     }
     let verb = to_wide("GET");
-    let path = to_wide(PATH);
+    let path = to_wide(&api_path()?);
     let request = Handle(unsafe {
         WinHttpOpenRequest(
             connection.0,
@@ -183,6 +184,11 @@ fn status_code(request: &Handle) -> Option<u32> {
     (found != 0).then_some(status)
 }
 
+fn api_path() -> Option<String> {
+    let repository = REPOSITORY.strip_prefix(GITHUB_PREFIX)?;
+    Some(format!("/repos/{repository}/releases/latest"))
+}
+
 // Parsing
 fn json_string(json: &str, key: &str) -> Option<String> {
     let start = json.find(&format!("\"{key}\""))? + key.len() + 2;
@@ -231,17 +237,26 @@ mod tests {
 
     #[test]
     fn reads_strings_from_the_release_json() {
-        let json = r#"{"url": "x", "html_url" : "https://github.com/TripleT3005/TrayReveal/releases/tag/v1.2.0", "tag_name":"v1.2.0", "name": "A \"quoted\" name"}"#;
-        assert_eq!(json_string(json, "tag_name").as_deref(), Some("v1.2.0"));
-        assert_eq!(
-            json_string(json, "html_url").as_deref(),
-            Some("https://github.com/TripleT3005/TrayReveal/releases/tag/v1.2.0")
+        let url = format!("{RELEASE_URL_PREFIX}tag/v1.2.0");
+        let json = format!(
+            r#"{{"url": "x", "html_url" : "{url}", "tag_name":"v1.2.0", "name": "A \"quoted\" name"}}"#
         );
+        let json = json.as_str();
+        assert_eq!(json_string(json, "tag_name").as_deref(), Some("v1.2.0"));
+        assert_eq!(json_string(json, "html_url"), Some(url));
         assert_eq!(
             json_string(json, "name").as_deref(),
             Some("A \"quoted\" name")
         );
         assert_eq!(json_string(json, "missing"), None);
+    }
+
+    #[test]
+    fn builds_the_api_path_from_the_repository() {
+        let path = api_path().expect("the repository is on GitHub");
+        assert!(path.starts_with("/repos/"));
+        assert!(path.ends_with("/releases/latest"));
+        assert_eq!(path.matches('/').count(), 5);
     }
 
     #[test]

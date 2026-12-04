@@ -7,7 +7,7 @@ use crate::i18n::{LANGUAGE_NAME, parse};
 
 // Constants
 const UPDATE_VARIABLE: &str = "UPDATE_LANGUAGES";
-const ISSUES: &str = "https://github.com/TripleT3005/TrayReveal/issues";
+const ISSUES: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/issues");
 const TITLE_PREFIX: &str = "# TrayReveal language file: ";
 const CATEGORY_PREFIX: &str = "# Category: ";
 const REVIEWED_PREFIX: &str = "# Reviewed by: ";
