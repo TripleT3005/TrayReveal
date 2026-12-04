@@ -6,6 +6,24 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 ## [Unreleased]
 
+## [1.1.5] – 2026-12-04
+
+### English
+
+#### Added
+- Every release file comes with a build provenance attestation, verifiable with `gh attestation verify`.
+
+#### Changed
+- Updated third-party components: windows-sys 0.101.0.
+
+### Deutsch
+
+#### Neu
+- Jede Release-Datei hat einen Herkunftsnachweis, prüfbar mit `gh attestation verify`.
+
+#### Geändert
+- Fremdkomponenten aktualisiert: windows-sys 0.101.0.
+
 ## [1.1.4] – 2026-11-24
 
 ### English
