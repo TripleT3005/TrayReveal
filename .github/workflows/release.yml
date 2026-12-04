@@ -6,7 +6,6 @@ on:
   pull_request:
     paths:
       - .github/workflows/release.yml
-      - scripts/dependency_updates.py
   workflow_dispatch:
 
 permissions:
@@ -58,16 +57,16 @@ jobs:
           fi
           echo "exists=$exists" >> "$GITHUB_OUTPUT"
 
+      - name: Install Rust
+        if: steps.check.outputs.exists == 'false'
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+
       - name: Check dependency updates in changelog
         if: steps.check.outputs.exists == 'false'
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          rustup toolchain install stable --profile minimal && rustup default stable
-          if ! python3 scripts/dependency_updates.py --check "$VERSION" --platform x86_64-pc-windows-msvc; then
-            echo "::error::CHANGELOG.md does not mention every Dependabot update since the last release; add them to the section for $VERSION"
-            exit 1
-          fi
+        uses: TripleT3005/TripleT3005/actions/dependency-updates@main
+        with:
+          version: ${{ steps.version.outputs.version }}
+          platforms: x86_64-pc-windows-msvc
 
   build:
     needs: version
@@ -83,7 +82,12 @@ jobs:
         run: cargo build --release --locked
 
       - name: Collect third-party licenses
-        run: python scripts/third_party_licenses.py --title TrayReveal --platform x86_64-pc-windows-msvc --rust-std --output THIRD-PARTY-LICENSES.txt
+        uses: TripleT3005/TripleT3005/actions/third-party-licenses@main
+        with:
+          title: TrayReveal
+          platforms: x86_64-pc-windows-msvc
+          rust-std: "true"
+          output: THIRD-PARTY-LICENSES.txt
 
       - name: Package
         shell: bash
