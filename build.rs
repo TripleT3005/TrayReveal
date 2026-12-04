@@ -10,6 +10,7 @@ const RT_VERSION: u16 = 16;
 const RT_MANIFEST: u16 = 24;
 const LANGUAGE_EN_US: u16 = 0x0409;
 const CODE_PAGE_UNICODE: u16 = 1200;
+// MOVEABLE | PURE | DISCARDABLE; legacy flags that Win32 ignores but the format requires.
 const MEMORY_FLAGS: u16 = 0x1030;
 const MANIFEST: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
@@ -159,6 +160,7 @@ fn version_info() -> Vec<u8> {
     let part = |index: usize| u32::from(parts.get(index).copied().unwrap_or(0));
     let mut fixed = Vec::new();
     for value in [
+        // VS_FIXEDFILEINFO signature and structure version 1.0
         0xFEEF_04BD,
         0x0001_0000,
         (part(0) << 16) | part(1),

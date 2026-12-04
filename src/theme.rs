@@ -12,6 +12,7 @@ use crate::wide::to_wide;
 
 // Constants
 const UXTHEME: &str = "uxtheme.dll";
+// Undocumented uxtheme exports, only reachable by ordinal; they give Win32 menus the dark theme.
 const SET_PREFERRED_APP_MODE: u16 = 135;
 const FLUSH_MENU_THEMES: u16 = 136;
 const FORCE_DARK: i32 = 2;

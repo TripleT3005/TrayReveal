@@ -37,6 +37,7 @@ const WM_TRAY: u32 = WM_APP + 1;
 const WM_REGISTRY_CHANGED: u32 = WM_APP + 2;
 const WM_ALREADY_RUNNING: u32 = WM_APP + 3;
 const WM_UPDATE_AVAILABLE: u32 = WM_APP + 4;
+// Not exported by windows-sys; defined in shellapi.h as NIN_SELECT | NINF_KEY.
 const NIN_KEYSELECT: u32 = NIN_SELECT | 1;
 const TIMER_DEBOUNCE: usize = 1;
 const TIMER_PERIODIC: usize = 2;
