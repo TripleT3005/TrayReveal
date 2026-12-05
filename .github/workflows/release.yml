@@ -9,6 +9,9 @@ on:
       - installer/**
       - build.rs
       - assets/icons/**
+      - CHANGELOG.md
+      - Cargo.toml
+      - Cargo.lock
   workflow_dispatch:
 
 permissions: {}
@@ -36,6 +39,8 @@ jobs:
       - name: Read version and check changelog
         id: version
         uses: TripleT3005/TripleT3005/actions/release-version@main
+        with:
+          changelog-format: "true"
 
       - name: Install Rust
         if: steps.version.outputs.exists == 'false'
