@@ -14,12 +14,14 @@ const FALLBACK_TRANSLATIONS: [(u16, u16); 2] = [(0x0409, 0x04B0), (0x0409, 0x04E
 
 // Names
 pub fn display_name(path: &Path) -> String {
-    file_description(path)
-        .or_else(|| {
-            path.file_stem()
-                .map(|stem| stem.to_string_lossy().into_owned())
-        })
-        .unwrap_or_else(|| path.to_string_lossy().into_owned())
+    file_description(path).unwrap_or_else(|| file_name(path))
+}
+
+pub fn file_name(path: &Path) -> String {
+    path.file_stem()
+        .unwrap_or(path.as_os_str())
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn file_description(path: &Path) -> Option<String> {
