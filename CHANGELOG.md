@@ -15,6 +15,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Fixed
 - The installer no longer creates a Start menu entry when it is run with `/NOICONS`.
 - TrayReveal no longer freezes when a tray program is started from a network share that is offline; it skips network paths when it checks whether programs still exist.
+- If Windows keeps changing the tray icon settings without a pause, TrayReveal now applies its settings after at most 3 seconds instead of waiting for the next periodic check, which could take up to 15 minutes.
 
 #### Security
 - TrayReveal loads Windows libraries only from the system folder, so a planted DLL next to the program (for example in the Downloads folder) is no longer loaded.
@@ -28,6 +29,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Behoben
 - Der Installer legt mit `/NOICONS` keinen Startmenü-Eintrag mehr an.
 - TrayReveal hängt nicht mehr, wenn ein Tray-Programm von einer nicht erreichbaren Netzwerkfreigabe gestartet wurde; bei Netzwerkpfaden prüft es nicht mehr, ob das Programm noch existiert.
+- Ändert Windows die Einstellungen der Tray-Icons ohne Pause, wendet TrayReveal seine Einstellungen jetzt nach spätestens 3 Sekunden an, statt auf die nächste regelmäßige Prüfung zu warten, die bis zu 15 Minuten dauern konnte.
 
 #### Sicherheit
 - TrayReveal lädt Windows-Bibliotheken nur noch aus dem Systemordner; eine neben dem Programm abgelegte DLL (z. B. im Download-Ordner) wird nicht mehr geladen.

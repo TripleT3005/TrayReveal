@@ -1,9 +1,10 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
 use std::mem;
 use std::process::ExitCode;
 use std::ptr;
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::time::{Duration, Instant};
 
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -41,7 +42,10 @@ const WM_UPDATE_AVAILABLE: u32 = WM_APP + 4;
 const NIN_KEYSELECT: u32 = NIN_SELECT | 1;
 const TIMER_DEBOUNCE: usize = 1;
 const TIMER_PERIODIC: usize = 2;
-const DEBOUNCE_DELAY_MS: u32 = 500;
+const DEBOUNCE_DELAY: Duration = Duration::from_millis(500);
+// Explorer may write the icon settings more often than the debounce delay, for example while an
+// app animates its icon; without an upper bound the synchronization would wait for the periodic timer.
+const MAX_DEBOUNCE_WAIT: Duration = Duration::from_secs(3);
 const PERIODIC_DELAY_MS: u32 = 15 * 60 * 1000;
 const MAX_NAMES_IN_NOTIFICATION: usize = 5;
 
@@ -50,6 +54,7 @@ static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
 
 thread_local! {
     static STATE: RefCell<Option<State>> = const { RefCell::new(None) };
+    static PENDING_SINCE: Cell<Option<Instant>> = const { Cell::new(None) };
 }
 
 struct State {
@@ -185,6 +190,7 @@ unsafe extern "system" fn window_procedure(
                     KillTimer(window, TIMER_DEBOUNCE);
                 }
             }
+            PENDING_SINCE.with(|pending| pending.set(None));
             if with_state(State::synchronize).is_none() {
                 schedule_synchronization(window);
             }
@@ -242,9 +248,22 @@ fn is_color_set_change(lparam: LPARAM) -> bool {
 }
 
 fn schedule_synchronization(window: HWND) {
+    let now = Instant::now();
+    let first = PENDING_SINCE.with(|pending| {
+        let first = pending.get().unwrap_or(now);
+        pending.set(Some(first));
+        first
+    });
+    let delay = u32::try_from(debounce_delay(first, now).as_millis()).unwrap_or(u32::MAX);
     unsafe {
-        SetTimer(window, TIMER_DEBOUNCE, DEBOUNCE_DELAY_MS, None);
+        SetTimer(window, TIMER_DEBOUNCE, delay, None);
     }
+}
+
+fn debounce_delay(first: Instant, now: Instant) -> Duration {
+    MAX_DEBOUNCE_WAIT
+        .saturating_sub(now.saturating_duration_since(first))
+        .min(DEBOUNCE_DELAY)
 }
 
 // Behavior
@@ -496,5 +515,25 @@ fn open_url(url: &str) {
             ptr::null(),
             SW_SHOWNORMAL,
         );
+    }
+}
+
+// Tests
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn waits_for_quiet_but_not_longer_than_the_maximum() {
+        let first = Instant::now();
+        let after = |milliseconds| first + Duration::from_millis(milliseconds);
+        assert_eq!(debounce_delay(first, first), DEBOUNCE_DELAY);
+        assert_eq!(debounce_delay(first, after(2000)), DEBOUNCE_DELAY);
+        assert_eq!(
+            debounce_delay(first, after(2800)),
+            Duration::from_millis(200)
+        );
+        assert_eq!(debounce_delay(first, after(3000)), Duration::ZERO);
+        assert_eq!(debounce_delay(first, after(60_000)), Duration::ZERO);
     }
 }
