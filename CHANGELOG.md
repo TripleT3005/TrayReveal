@@ -8,10 +8,16 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 ### English
 
+#### Changed
+- The exe no longer needs the Visual C++ Redistributable, because the C runtime is now built in.
+
 #### Fixed
 - The installer no longer creates a Start menu entry when it is run with `/NOICONS`.
 
 ### Deutsch
+
+#### Geändert
+- Die exe braucht das Visual C++ Redistributable nicht mehr, weil die C-Laufzeit jetzt eingebaut ist.
 
 #### Behoben
 - Der Installer legt mit `/NOICONS` keinen Startmenü-Eintrag mehr an.
