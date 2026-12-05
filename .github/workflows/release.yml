@@ -57,7 +57,7 @@ jobs:
     needs: version
     if: needs.version.outputs.exists == 'false' || github.event_name == 'pull_request'
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     defaults:
@@ -90,23 +90,22 @@ jobs:
           output: THIRD-PARTY-LICENSES.txt
 
       - name: Package
-        run: |
-          name="TrayReveal-$VERSION-windows-x64"
-          mkdir -p "dist/$name"
-          cp target/release/trayreveal.exe "dist/$name/TrayReveal.exe"
-          cp -R lang "dist/$name/lang"
-          cp LICENSE THIRD-PARTY-LICENSES.txt README.md "dist/$name/"
-          cd dist
-          archive="$name.zip"
-          7z a -tzip -bso0 "$archive" "$name"
-          contents=$(7z l -ba -slt "$archive" | sed -n 's/^Path = //p' | tr '\134' /)
-          for file in TrayReveal.exe lang/en.lang lang/de.lang LICENSE THIRD-PARTY-LICENSES.txt README.md; do
-            if ! grep -qxF "$name/$file" <<< "$contents"; then
-              echo "::error::$archive does not contain $file"
-              exit 1
-            fi
-          done
-          rm -r "$name"
+        uses: TripleT3005/TripleT3005/actions/archive@main
+        with:
+          name: TrayReveal-${{ env.VERSION }}-windows-x64
+          files: |
+            target/release/trayreveal.exe=TrayReveal.exe
+            lang/*.lang=lang/
+            LICENSE
+            THIRD-PARTY-LICENSES.txt
+            README.md
+          required: |
+            TrayReveal.exe
+            lang/en.lang
+            lang/de.lang
+            LICENSE
+            THIRD-PARTY-LICENSES.txt
+            README.md
 
       - name: Build installer
         uses: TripleT3005/TripleT3005/actions/inno-setup@main
@@ -117,6 +116,13 @@ jobs:
           check-files: |
             dist/TrayReveal-${{ env.VERSION }}-windows-x64-setup.exe
             target/release/trayreveal.exe
+
+      - name: Test installer
+        uses: TripleT3005/TripleT3005/actions/inno-setup-test@main
+        with:
+          installer: dist/TrayReveal-${{ env.VERSION }}-windows-x64-setup.exe
+          tasks: desktopicon,autostart
+          all-users: "true"
 
       - uses: actions/upload-artifact@v7
         with:
