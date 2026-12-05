@@ -11,8 +11,7 @@ on:
       - assets/icons/**
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: release-${{ github.ref }}
@@ -22,6 +21,8 @@ jobs:
   version:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
@@ -51,7 +52,14 @@ jobs:
     needs: version
     if: needs.version.outputs.exists == 'false' || github.event_name == 'pull_request'
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,6 +67,11 @@ jobs:
 
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal && rustup default stable
+
+      - name: Read repository address
+        run: |
+          address=$(cargo metadata --no-deps --format-version 1 --locked | python -c "import json, sys; print(json.load(sys.stdin)['packages'][0]['repository'])")
+          echo "REPOSITORY_URL=$address" >> "$GITHUB_ENV"
 
       - name: Build
         run: cargo build --release --locked
@@ -72,28 +85,33 @@ jobs:
           output: THIRD-PARTY-LICENSES.txt
 
       - name: Package
-        shell: bash
         run: |
-          name="TrayReveal-${{ needs.version.outputs.version }}-windows-x64"
+          name="TrayReveal-$VERSION-windows-x64"
           mkdir -p "dist/$name"
           cp target/release/trayreveal.exe "dist/$name/TrayReveal.exe"
           cp -R lang "dist/$name/lang"
           cp LICENSE THIRD-PARTY-LICENSES.txt README.md "dist/$name/"
           cd dist
-          7z a -tzip -bso0 "$name.zip" "$name"
+          archive="$name.zip"
+          7z a -tzip -bso0 "$archive" "$name"
+          contents=$(7z l -ba -slt "$archive" | sed -n 's/^Path = //p' | tr '\134' /)
+          for file in TrayReveal.exe lang/en.lang lang/de.lang LICENSE THIRD-PARTY-LICENSES.txt README.md; do
+            if ! grep -qxF "$name/$file" <<< "$contents"; then
+              echo "::error::$archive does not contain $file"
+              exit 1
+            fi
+          done
+          rm -r "$name"
 
       - name: Build installer
-        shell: pwsh
-        env:
-          VERSION: ${{ needs.version.outputs.version }}
-        run: |
-          $compiler = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $compiler)) {
-            choco install innosetup --no-progress -y
-          }
-          $repository = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].repository
-          & $compiler /Qp "/DAppVersion=$env:VERSION" "/DAppUrl=$repository" installer\TrayReveal.iss
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        uses: TripleT3005/TripleT3005/actions/inno-setup@main
+        with:
+          script: installer/TrayReveal.iss
+          version: ${{ env.VERSION }}
+          defines: AppUrl=${{ env.REPOSITORY_URL }}
+          check-files: |
+            dist/TrayReveal-${{ env.VERSION }}-windows-x64-setup.exe
+            target/release/trayreveal.exe
 
       - uses: actions/upload-artifact@v7
         with:
@@ -129,6 +147,7 @@ jobs:
         with:
           version: ${{ needs.version.outputs.version }}
           tag: ${{ needs.version.outputs.tag }}
+          title: TrayReveal ${{ needs.version.outputs.version }}
           files: |
             dist/*.zip
             dist/*.exe
@@ -137,7 +156,9 @@ jobs:
 
   discord:
     needs: [version, release]
-    if: github.event_name != 'pull_request'
+    if: ${{ github.event_name != 'pull_request' && !cancelled() && needs.release.result == 'success' }}
+    permissions:
+      contents: read
     uses: TripleT3005/TripleT3005/.github/workflows/discord-release.yml@main
     with:
       title: TrayReveal ${{ needs.version.outputs.version }}
