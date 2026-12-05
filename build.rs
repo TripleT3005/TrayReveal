@@ -56,6 +56,7 @@ fn main() {
     fs::write(&path, resources()).expect("writing the resource file failed");
     println!("cargo:rustc-link-arg-bins={}", path.display());
     println!("cargo:rustc-link-arg-bins=/MANIFEST:NO");
+    println!("cargo:rustc-link-arg-bins=/DEPENDENTLOADFLAG:0x800");
 }
 
 // Resources
