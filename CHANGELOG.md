@@ -6,6 +6,16 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 ## [Unreleased]
 
+### English
+
+#### Fixed
+- The installer no longer creates a Start menu entry when it is run with `/NOICONS`.
+
+### Deutsch
+
+#### Behoben
+- Der Installer legt mit `/NOICONS` keinen Startmenü-Eintrag mehr an.
+
 ## [1.1.6] - 2026-12-05
 
 ### English
