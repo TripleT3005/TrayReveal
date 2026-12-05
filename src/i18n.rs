@@ -103,9 +103,7 @@ impl Translations {
     }
 
     pub fn format(&self, key: &str, values: &[(&str, &str)]) -> String {
-        values.iter().fold(self.text(key), |text, (name, value)| {
-            text.replace(&format!("{{{name}}}"), value)
-        })
+        fill(&self.text(key), values)
     }
 
     pub fn is_right_to_left(&self) -> bool {
@@ -113,6 +111,30 @@ impl Translations {
             .get(LANGUAGE_DIRECTION)
             .is_some_and(|direction| direction.eq_ignore_ascii_case(RIGHT_TO_LEFT))
     }
+}
+
+fn fill(text: &str, values: &[(&str, &str)]) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find('{') {
+        result.push_str(&rest[..start]);
+        let after = &rest[start + 1..];
+        let value = after.find('}').and_then(|end| {
+            values
+                .iter()
+                .find(|(name, _)| *name == &after[..end])
+                .map(|(_, value)| (end, *value))
+        });
+        if let Some((end, value)) = value {
+            result.push_str(value);
+            rest = &after[end + 1..];
+        } else {
+            result.push('{');
+            rest = after;
+        }
+    }
+    result.push_str(rest);
+    result
 }
 
 pub fn available_languages() -> Vec<Language> {
@@ -463,6 +485,19 @@ mod tests {
             "Hello Ada, Ada!"
         );
         assert_eq!(translations.text("missing"), "missing");
+    }
+
+    #[test]
+    fn formats_placeholders_in_one_pass() {
+        let translations = Translations {
+            texts: parse("revealed = {names} ({count})"),
+        };
+        assert_eq!(
+            translations.format("revealed", &[("names", "App {count}"), ("count", "2")]),
+            "App {count} (2)"
+        );
+        assert_eq!(fill("{unknown} {name", &[("name", "x")]), "{unknown} {name");
+        assert_eq!(fill("{{name}}", &[("name", "x")]), "{x}");
     }
 
     #[test]
