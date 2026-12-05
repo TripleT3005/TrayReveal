@@ -33,11 +33,28 @@ jobs:
       - name: Test
         run: cargo test --locked
 
-      - name: Build
-        run: cargo build --release --locked
-
       - name: Check third-party licenses
         uses: TripleT3005/TripleT3005/actions/third-party-licenses@main
         with:
           platforms: x86_64-pc-windows-msvc
           rust-std: "true"
+
+  minimum-rust:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install the minimum Rust version
+        shell: pwsh
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages[0].rust_version
+          rustup toolchain install $version --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "MINIMUM_RUST=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Check with the minimum Rust version
+        shell: bash
+        run: cargo "+$MINIMUM_RUST" check --all-targets --locked
