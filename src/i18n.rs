@@ -103,9 +103,7 @@ impl Translations {
     }
 
     pub fn format(&self, key: &str, values: &[(&str, &str)]) -> String {
-        values.iter().fold(self.text(key), |text, (name, value)| {
-            text.replace(&format!("{{{name}}}"), value)
-        })
+        fill(&self.text(key), values)
     }
 
     pub fn is_right_to_left(&self) -> bool {
@@ -115,19 +113,52 @@ impl Translations {
     }
 }
 
+fn fill(text: &str, values: &[(&str, &str)]) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find('{') {
+        result.push_str(&rest[..start]);
+        let after = &rest[start + 1..];
+        let value = after.find('}').and_then(|end| {
+            values
+                .iter()
+                .find(|(name, _)| *name == &after[..end])
+                .map(|(_, value)| (end, *value))
+        });
+        if let Some((end, value)) = value {
+            result.push_str(value);
+            rest = &after[end + 1..];
+        } else {
+            result.push('{');
+            rest = after;
+        }
+    }
+    result.push_str(rest);
+    result
+}
+
 pub fn available_languages() -> Vec<Language> {
     let directories = paths::language_directories();
     let mut languages: Vec<Language> = available_codes(&directories)
         .into_iter()
         .map(|code| {
-            let name = load_texts(&code, &directories)
-                .remove(LANGUAGE_NAME)
-                .unwrap_or_else(|| code.clone());
+            let name = language_name(&code, &directories);
             Language { code, name }
         })
         .collect();
     languages.sort_by_key(|language| language.name.to_lowercase());
     languages
+}
+
+fn language_name(code: &str, directories: &[PathBuf]) -> String {
+    read_language(code, directories)
+        .remove(LANGUAGE_NAME)
+        .or_else(|| {
+            code.eq_ignore_ascii_case(ENGLISH_CODE)
+                .then(|| parse(ENGLISH).remove(LANGUAGE_NAME))
+                .flatten()
+        })
+        .unwrap_or_else(|| code.to_owned())
 }
 
 fn load_texts(code: &str, directories: &[PathBuf]) -> HashMap<String, String> {
@@ -435,6 +466,29 @@ mod tests {
     }
 
     #[test]
+    fn reads_the_language_name_from_its_own_file() {
+        let directory =
+            std::env::temp_dir().join(format!("trayreveal-names-{}", std::process::id()));
+        fs::create_dir_all(&directory).unwrap();
+        fs::write(directory.join("de.lang"), "language.name = Deutsch\n").unwrap();
+        fs::write(directory.join("de-AT.lang"), "menu.quit = Beenden\n").unwrap();
+        fs::write(
+            directory.join("yy.lang"),
+            "language.fallback = de\nlanguage.name = Ypsilon\n",
+        )
+        .unwrap();
+        let directories = std::slice::from_ref(&directory);
+        let names = [
+            language_name("de", directories),
+            language_name("de-AT", directories),
+            language_name("yy", directories),
+            language_name("en", directories),
+        ];
+        fs::remove_dir_all(&directory).unwrap();
+        assert_eq!(names, ["Deutsch", "de-AT", "Ypsilon", "English"]);
+    }
+
+    #[test]
     fn falls_back_through_english() {
         assert_eq!(fallback_chain("de-AT"), ["en", "de", "de-AT"]);
         assert_eq!(fallback_chain("de"), ["en", "de"]);
@@ -463,6 +517,19 @@ mod tests {
             "Hello Ada, Ada!"
         );
         assert_eq!(translations.text("missing"), "missing");
+    }
+
+    #[test]
+    fn formats_placeholders_in_one_pass() {
+        let translations = Translations {
+            texts: parse("revealed = {names} ({count})"),
+        };
+        assert_eq!(
+            translations.format("revealed", &[("names", "App {count}"), ("count", "2")]),
+            "App {count} (2)"
+        );
+        assert_eq!(fill("{unknown} {name", &[("name", "x")]), "{unknown} {name");
+        assert_eq!(fill("{{name}}", &[("name", "x")]), "{x}");
     }
 
     #[test]
