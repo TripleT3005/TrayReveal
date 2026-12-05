@@ -6,6 +6,8 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 ## [Unreleased]
 
+## [1.1.6] – 2026-12-05
+
 ### English
 
 #### Changed
