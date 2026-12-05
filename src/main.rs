@@ -11,8 +11,6 @@ mod icon_snapshot;
 mod identity;
 mod instance;
 mod known_folders;
-#[cfg(test)]
-mod language_list;
 mod menu;
 mod notify_icons;
 mod paths;
