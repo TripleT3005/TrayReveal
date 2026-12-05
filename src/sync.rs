@@ -6,7 +6,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use crate::engine::{self, Change, Cleanup, Entry, Mode, Presence};
 use crate::file_info::display_name;
 use crate::known_folders;
-use crate::notify_icons::{self, NotifyIcon};
+use crate::notify_icons::{self, DetailedIcon, NotifyIcon};
 use crate::settings::Settings;
 
 // Constants
@@ -133,7 +133,12 @@ fn now() -> u64 {
 // Apps
 pub fn installed_apps() -> io::Result<Vec<App>> {
     let mut apps: Vec<App> = Vec::new();
-    for icon in notify_icons::read_all()? {
+    for DetailedIcon {
+        icon,
+        tooltip,
+        snapshot,
+    } in notify_icons::read_with_details()?
+    {
         if apps.iter().any(|app| app.key == icon.key) {
             continue;
         }
@@ -144,8 +149,8 @@ pub fn installed_apps() -> io::Result<Vec<App>> {
         apps.push(App {
             name: display_name(&path),
             key: icon.key,
-            tooltip: icon.tooltip,
-            snapshot: icon.snapshot,
+            tooltip,
+            snapshot,
         });
     }
     apps.sort_by_cached_key(|app| (app.name.to_lowercase(), app.tooltip.to_lowercase()));

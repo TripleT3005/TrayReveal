@@ -22,10 +22,15 @@ const ICON_SNAPSHOT: &str = "IconSnapshot";
 pub struct NotifyIcon {
     pub id: String,
     pub executable_path: String,
-    pub tooltip: String,
     pub key: String,
     pub promoted: Option<bool>,
     pub updated: u64,
+}
+
+#[derive(Clone, Debug)]
+pub struct DetailedIcon {
+    pub icon: NotifyIcon,
+    pub tooltip: String,
     pub snapshot: Vec<u8>,
 }
 
@@ -42,6 +47,22 @@ impl NotifyIcon {
 
 // Reading
 pub fn read_all() -> io::Result<Vec<NotifyIcon>> {
+    read(|_, icon| icon)
+}
+
+pub fn read_with_details() -> io::Result<Vec<DetailedIcon>> {
+    read(|key, icon| DetailedIcon {
+        icon,
+        tooltip: key
+            .string(INITIAL_TOOLTIP)
+            .unwrap_or_default()
+            .trim()
+            .to_owned(),
+        snapshot: key.binary(ICON_SNAPSHOT).unwrap_or_default(),
+    })
+}
+
+fn read<T>(mut map: impl FnMut(&RegistryKey, NotifyIcon) -> T) -> io::Result<Vec<T>> {
     let settings = RegistryKey::open(HKEY_CURRENT_USER, SETTINGS_PATH, KEY_READ)?;
     let mut icons = Vec::new();
     for id in settings.subkey_names()? {
@@ -58,19 +79,14 @@ pub fn read_all() -> io::Result<Vec<NotifyIcon>> {
             .string(ICON_GUID)
             .filter(|guid| !guid.trim().is_empty())
             .or_else(|| key.dword(UID).map(|uid| uid.to_string()));
-        icons.push(NotifyIcon {
+        let icon = NotifyIcon {
             key: identity_key(&executable_path, slot.as_deref()),
             promoted: key.dword(IS_PROMOTED).map(|value| value != 0),
             updated: key.last_write_time(),
-            snapshot: key.binary(ICON_SNAPSHOT).unwrap_or_default(),
-            tooltip: key
-                .string(INITIAL_TOOLTIP)
-                .unwrap_or_default()
-                .trim()
-                .to_owned(),
             executable_path,
             id,
-        });
+        };
+        icons.push(map(&key, icon));
     }
     Ok(icons)
 }
