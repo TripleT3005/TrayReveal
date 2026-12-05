@@ -11,10 +11,16 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Fixed
 - The installer no longer creates a Start menu entry when it is run with `/NOICONS`.
 
+#### Security
+- TrayReveal loads Windows libraries only from the system folder, so a planted DLL next to the program (for example in the Downloads folder) is no longer loaded.
+
 ### Deutsch
 
 #### Behoben
 - Der Installer legt mit `/NOICONS` keinen Startmenü-Eintrag mehr an.
+
+#### Sicherheit
+- TrayReveal lädt Windows-Bibliotheken nur noch aus dem Systemordner; eine neben dem Programm abgelegte DLL (z. B. im Download-Ordner) wird nicht mehr geladen.
 
 ## [1.1.6] - 2026-12-05
 

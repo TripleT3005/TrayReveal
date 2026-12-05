@@ -24,6 +24,10 @@ mod wide;
 use std::env;
 use std::process::ExitCode;
 
+use windows_sys::Win32::System::LibraryLoader::{
+    LOAD_LIBRARY_SEARCH_SYSTEM32, SetDefaultDllDirectories,
+};
+
 use settings::Settings;
 
 // Constants
@@ -31,6 +35,9 @@ const ONCE_ARGUMENT: &str = "--once";
 
 // Entry point
 fn main() -> ExitCode {
+    unsafe {
+        SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32);
+    }
     if env::args()
         .skip(1)
         .any(|argument| argument == ONCE_ARGUMENT)
