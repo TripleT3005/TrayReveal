@@ -74,12 +74,13 @@ pub fn plan(
         let Some(target) = target else {
             continue;
         };
-        if is_visible(entry) != target {
-            plan.changes.push(Change {
-                id: entry.id.clone(),
-                promoted: target,
-            });
+        if is_visible(entry) == target {
+            continue;
         }
+        plan.changes.push(Change {
+            id: entry.id.clone(),
+            promoted: target,
+        });
         if target && new && predecessor.is_none() {
             plan.revealed.push(entry.id.clone());
         }
@@ -208,6 +209,18 @@ mod tests {
         assert_eq!(plan.changes, [change("2", true)]);
         assert_eq!(plan.revealed, ["2"]);
         assert_eq!(plan.known, set(&["1", "2"]));
+    }
+
+    #[test]
+    fn does_not_report_new_icons_that_are_already_visible() {
+        let entries = [entry("1", "a", None), entry("2", "b", Some(true))];
+        let known = set(&["1"]);
+        for mode in [Mode::NewIcons, Mode::AllIcons] {
+            let plan = plan(&entries, Some(&known), mode, &BTreeSet::new());
+            assert_eq!(plan.revealed, Vec::<String>::new());
+        }
+        let plan = plan(&entries, Some(&known), Mode::NewIcons, &BTreeSet::new());
+        assert_eq!(plan.changes, Vec::<Change>::new());
     }
 
     #[test]
