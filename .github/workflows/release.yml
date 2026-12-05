@@ -8,6 +8,7 @@ on:
       - .github/workflows/release.yml
       - installer/**
       - build.rs
+      - .cargo/config.toml
       - assets/icons/**
       - CHANGELOG.md
       - Cargo.toml

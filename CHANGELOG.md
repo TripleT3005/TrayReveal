@@ -10,6 +10,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 #### Changed
 - The tray menu opens faster: the language list reads only the name from each language file instead of loading every language completely.
+- The exe no longer needs the Visual C++ Redistributable, because the C runtime is now built in.
 
 #### Fixed
 - The installer no longer creates a Start menu entry when it is run with `/NOICONS`.
@@ -22,6 +23,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 #### Geändert
 - Das Tray-Menü öffnet sich schneller: Für die Sprachliste wird aus jeder Sprachdatei nur noch der Name gelesen, statt jede Sprache vollständig zu laden.
+- Die exe braucht das Visual C++ Redistributable nicht mehr, weil die C-Laufzeit jetzt eingebaut ist.
 
 #### Behoben
 - Der Installer legt mit `/NOICONS` keinen Startmenü-Eintrag mehr an.
