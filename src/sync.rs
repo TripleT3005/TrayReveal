@@ -1,13 +1,17 @@
 use std::collections::BTreeSet;
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf, Prefix};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use windows_sys::Win32::Storage::FileSystem::GetDriveTypeW;
+use windows_sys::Win32::System::WindowsProgramming::DRIVE_REMOTE;
+
 use crate::engine::{self, Change, Cleanup, Entry, Mode, Presence};
-use crate::file_info::display_name;
+use crate::file_info::{display_name, file_name};
 use crate::known_folders;
 use crate::notify_icons::{self, DetailedIcon, NotifyIcon};
 use crate::settings::Settings;
+use crate::wide::to_wide;
 
 // Constants
 const STALE_GRACE_PERIOD: Duration = Duration::from_secs(3 * 24 * 60 * 60);
@@ -65,7 +69,7 @@ pub fn synchronize(settings: &mut Settings) -> io::Result<Synchronized> {
         .revealed
         .iter()
         .filter_map(|id| icons.iter().find(|icon| &icon.id == id))
-        .map(|icon| display_name(&known_folders::resolve(&icon.executable_path)))
+        .map(|icon| app_name(&known_folders::resolve(&icon.executable_path)))
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect();
@@ -117,11 +121,35 @@ fn presence(icons: &[NotifyIcon]) -> Vec<Presence> {
 }
 
 fn file_presence(path: &Path) -> Option<bool> {
-    if !path.is_absolute() {
+    if !path.is_absolute() || is_network_path(path) {
         return None;
     }
     let root = path.ancestors().last()?;
     root.exists().then(|| path.is_file())
+}
+
+// A share that is offline blocks file access until the SMB timeout, and synchronization and the
+// menu run on the UI thread, so network paths are never touched.
+fn is_network_path(path: &Path) -> bool {
+    let Some(Component::Prefix(prefix)) = path.components().next() else {
+        return false;
+    };
+    match prefix.kind() {
+        Prefix::UNC(..) | Prefix::VerbatimUNC(..) => true,
+        Prefix::Disk(letter) | Prefix::VerbatimDisk(letter) => {
+            let root = to_wide(&format!(r"{}:\", char::from(letter)));
+            unsafe { GetDriveTypeW(root.as_ptr()) == DRIVE_REMOTE }
+        }
+        Prefix::Verbatim(_) | Prefix::DeviceNS(_) => false,
+    }
+}
+
+fn app_name(path: &Path) -> String {
+    if is_network_path(path) {
+        file_name(path)
+    } else {
+        display_name(path)
+    }
 }
 
 fn now() -> u64 {
@@ -143,11 +171,11 @@ pub fn installed_apps() -> io::Result<Vec<App>> {
             continue;
         }
         let path: PathBuf = known_folders::resolve(&icon.executable_path);
-        if !path.is_file() {
+        if !is_network_path(&path) && !path.is_file() {
             continue;
         }
         apps.push(App {
-            name: display_name(&path),
+            name: app_name(&path),
             key: icon.key,
             tooltip,
             snapshot,
@@ -172,5 +200,19 @@ mod tests {
             Some(false)
         );
         assert_eq!(file_presence(Path::new(r"{0000}\app.exe")), None);
+    }
+
+    #[test]
+    fn leaves_network_paths_untouched() {
+        let windows = std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into());
+        let share = Path::new(r"\\TrayRevealMissing.invalid\share\Tool.exe");
+        assert!(is_network_path(share));
+        assert!(is_network_path(Path::new(
+            r"\\?\UNC\TrayRevealMissing.invalid\share\Tool.exe"
+        )));
+        assert!(!is_network_path(&Path::new(&windows).join("explorer.exe")));
+        assert!(!is_network_path(Path::new(r"{0000}\app.exe")));
+        assert_eq!(file_presence(share), None);
+        assert_eq!(app_name(share), "Tool");
     }
 }
