@@ -47,14 +47,5 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install the minimum Rust version
-        shell: pwsh
-        run: |
-          $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages[0].rust_version
-          rustup toolchain install $version --profile minimal
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "MINIMUM_RUST=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-
       - name: Check with the minimum Rust version
-        shell: bash
-        run: cargo "+$MINIMUM_RUST" check --all-targets --locked
+        uses: TripleT3005/TripleT3005/actions/rust-minimum-version@main
