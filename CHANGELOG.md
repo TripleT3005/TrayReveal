@@ -6,6 +6,16 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 ## [Unreleased]
 
+### English
+
+#### Changed
+- The update check reads GitHub's release information with the serde_json library instead of an own parser, which also handles escaped characters and nested fields correctly.
+
+### Deutsch
+
+#### Geändert
+- Die Update-Prüfung liest die Release-Infos von GitHub mit der Bibliothek serde_json statt mit einem eigenen Parser; dadurch werden auch maskierte Zeichen und verschachtelte Felder richtig behandelt.
+
 ## [1.1.5] – 2026-12-04
 
 ### English
