@@ -60,11 +60,15 @@ pub fn plan(
     let is_new = |entry: &Entry| known.is_some_and(|known| !known.contains(&entry.id));
     for entry in entries {
         let excepted = exceptions.contains(&entry.key);
+        let new = is_new(entry);
+        let predecessor = if new {
+            predecessor_state(entries, entry, known)
+        } else {
+            None
+        };
         let target = match mode {
             Mode::AllIcons => Some(!excepted),
-            Mode::NewIcons if is_new(entry) && !excepted => {
-                Some(predecessor_state(entries, entry, known).unwrap_or(true))
-            }
+            Mode::NewIcons if new && !excepted => Some(predecessor.unwrap_or(true)),
             Mode::Off | Mode::NewIcons => None,
         };
         let Some(target) = target else {
@@ -76,7 +80,7 @@ pub fn plan(
                 promoted: target,
             });
         }
-        if target && is_new(entry) && predecessor_state(entries, entry, known).is_none() {
+        if target && new && predecessor.is_none() {
             plan.revealed.push(entry.id.clone());
         }
     }
@@ -315,6 +319,15 @@ mod tests {
             [change("1", true), change("3", true), change("4", false)]
         );
         assert_eq!(plan.revealed, ["3"]);
+    }
+
+    #[test]
+    fn shows_an_updated_app_quietly_with_all_icons() {
+        let entries = [entry("old", "a", Some(false)), entry("new", "a", None)];
+        let known = set(&["old"]);
+        let plan = plan(&entries, Some(&known), Mode::AllIcons, &BTreeSet::new());
+        assert_eq!(plan.changes, [change("old", true), change("new", true)]);
+        assert_eq!(plan.revealed, Vec::<String>::new());
     }
 
     #[test]
