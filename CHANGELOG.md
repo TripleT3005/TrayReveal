@@ -6,7 +6,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 ## [Unreleased]
 
-## [1.1.6] – 2026-12-05
+## [1.1.6] - 2026-12-05
 
 ### English
 
@@ -18,7 +18,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Geändert
 - Die Update-Prüfung liest die Release-Infos von GitHub mit der Bibliothek serde_json statt mit einem eigenen Parser; dadurch werden auch maskierte Zeichen und verschachtelte Felder richtig behandelt.
 
-## [1.1.5] – 2026-12-04
+## [1.1.5] - 2026-12-04
 
 ### English
 
@@ -36,7 +36,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Geändert
 - Fremdkomponenten aktualisiert: windows-sys 0.101.0.
 
-## [1.1.4] – 2026-11-24
+## [1.1.4] - 2026-11-24
 
 ### English
 
@@ -48,7 +48,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Neu
 - Release-Pakete und Setup enthalten die Lizenzen aller Fremdkomponenten in `THIRD-PARTY-LICENSES.txt`.
 
-## [1.1.3] – 2026-11-01
+## [1.1.3] - 2026-11-01
 
 ### English
 
@@ -60,7 +60,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Behoben
 - Das Setup zeigt das TrayReveal-Icon statt des allgemeinen Installer-Icons.
 
-## [1.1.2] – 2026-10-31
+## [1.1.2] - 2026-10-31
 
 ### English
 
@@ -72,7 +72,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Behoben
 - Der Hinweis in der Ausnahmeliste spricht jetzt von markierten Apps statt von angehakten Icons, passend zum roten X.
 
-## [1.1.1] – 2026-10-31
+## [1.1.1] - 2026-10-31
 
 ### English
 
@@ -90,7 +90,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Behoben
 - Hinweise zeigen ein scharfes Logo statt des hochskalierten Tray-Icons.
 
-## [1.1.0] – 2026-10-30
+## [1.1.0] - 2026-10-30
 
 ### English
 
@@ -116,7 +116,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Geändert
 - Ausnahmen sind mit einem roten X über dem App-Icon markiert statt mit einem Haken.
 
-## [1.0.0] – 2026-10-30
+## [1.0.0] - 2026-10-30
 
 ### English
 
@@ -140,7 +140,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - Erste stabile Version.
 - Neues Logo in Grün.
 
-## [0.3.0] – 2026-10-30
+## [0.3.0] - 2026-10-30
 
 ### English
 
@@ -160,7 +160,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Behoben
 - Nach einem App-Update entscheidet die zuletzt geänderte ältere Version, ob die neue eingeblendet wird; vorher gewann jede sichtbare ältere Version.
 
-## [0.2.0] – 2026-10-30
+## [0.2.0] - 2026-10-30
 
 ### English
 
@@ -178,7 +178,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 #### Behoben
 - Wird der Haken einer Ausnahme entfernt, wird die App wieder eingeblendet.
 
-## [0.1.0] – 2026-10-30
+## [0.1.0] - 2026-10-30
 
 ### English
 
