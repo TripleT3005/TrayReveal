@@ -4,6 +4,7 @@ use std::sync::Mutex;
 use std::thread;
 use std::time::Duration;
 
+use serde_json::Value;
 use windows_sys::Win32::Foundation::HWND;
 use windows_sys::Win32::Networking::WinHttp::{
     INTERNET_DEFAULT_HTTPS_PORT, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_ADDREQ_FLAG_ADD,
@@ -76,14 +77,7 @@ pub fn available() -> Option<Release> {
 }
 
 fn fetch_latest() -> Option<Release> {
-    let body = request()?;
-    let version = json_string(&body, "tag_name")?;
-    let version = version.strip_prefix('v').unwrap_or(&version).to_owned();
-    let url = json_string(&body, "html_url")
-        // Only links to this repository's releases are opened, whatever the response contains.
-        .filter(|url| url.starts_with(RELEASE_URL_PREFIX))
-        .unwrap_or_else(|| RELEASES_URL.to_owned());
-    Some(Release { version, url })
+    parse_release(&request()?)
 }
 
 fn request() -> Option<String> {
@@ -191,24 +185,17 @@ fn api_path() -> Option<String> {
 }
 
 // Parsing
-fn json_string(json: &str, key: &str) -> Option<String> {
-    let start = json.find(&format!("\"{key}\""))? + key.len() + 2;
-    let rest = json[start..].trim_start().strip_prefix(':')?.trim_start();
-    let rest = rest.strip_prefix('"')?;
-    let mut value = String::new();
-    let mut characters = rest.chars();
-    while let Some(character) = characters.next() {
-        match character {
-            '"' => return Some(value),
-            '\\' => value.push(match characters.next()? {
-                'n' => '\n',
-                't' => '\t',
-                other => other,
-            }),
-            other => value.push(other),
-        }
-    }
-    None
+fn parse_release(body: &str) -> Option<Release> {
+    let release: Value = serde_json::from_str(body).ok()?;
+    let version = release.get("tag_name")?.as_str()?;
+    let version = version.strip_prefix('v').unwrap_or(version).to_owned();
+    let url = release
+        .get("html_url")
+        .and_then(Value::as_str)
+        // Only links to this repository's releases are opened, whatever the response contains.
+        .filter(|url| url.starts_with(RELEASE_URL_PREFIX))
+        .map_or_else(|| RELEASES_URL.to_owned(), str::to_owned);
+    Some(Release { version, url })
 }
 
 pub fn is_newer(candidate: &str, current: &str) -> bool {
@@ -237,19 +224,34 @@ mod tests {
     use super::*;
 
     #[test]
-    fn reads_strings_from_the_release_json() {
+    fn reads_the_release_from_the_json() {
         let url = format!("{RELEASE_URL_PREFIX}tag/v1.2.0");
         let json = format!(
-            r#"{{"url": "x", "html_url" : "{url}", "tag_name":"v1.2.0", "name": "A \"quoted\" name"}}"#
+            r#"{{"author": {{"html_url": "https://github.com/someone", "tag_name": "v9.9.9"}},
+                "html_url" : "{url}", "tag_name":"v1.2.0", "name": "A \"quoted\" é"}}"#
         );
-        let json = json.as_str();
-        assert_eq!(json_string(json, "tag_name").as_deref(), Some("v1.2.0"));
-        assert_eq!(json_string(json, "html_url"), Some(url));
-        assert_eq!(
-            json_string(json, "name").as_deref(),
-            Some("A \"quoted\" name")
-        );
-        assert_eq!(json_string(json, "missing"), None);
+        let expected = Release {
+            version: "1.2.0".to_owned(),
+            url,
+        };
+        assert_eq!(parse_release(&json), Some(expected));
+    }
+
+    #[test]
+    fn falls_back_to_the_releases_page_for_foreign_links() {
+        let json = r#"{"tag_name": "1.2.0", "html_url": "https://example.com/releases/"}"#;
+        let release = parse_release(json).expect("the release has a tag");
+        assert_eq!(release.version, "1.2.0");
+        assert_eq!(release.url, RELEASES_URL);
+    }
+
+    #[test]
+    fn rejects_invalid_or_incomplete_json() {
+        assert_eq!(parse_release(""), None);
+        assert_eq!(parse_release(r#"{"tag_name": "v1.2.0""#), None);
+        assert_eq!(parse_release(r#"{"name": "v1.2.0"}"#), None);
+        assert_eq!(parse_release(r#"{"tag_name": 120}"#), None);
+        assert_eq!(parse_release(r#"["tag_name", "v1.2.0"]"#), None);
     }
 
     #[test]
