@@ -19,9 +19,11 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - If Windows keeps changing the tray icon settings without a pause, TrayReveal now applies its settings after at most 3 seconds instead of waiting for the next periodic check, which could take up to 15 minutes.
 - Notifications about icons that TrayReveal shows right at its start, and the notice that the tray icon settings cannot be accessed, now appear; until now they were sent before TrayReveal's own tray icon existed and got lost.
 - Switching off **Check for updates** while a check is running no longer shows an update notification afterwards, and switching it on again shows an update that was already found right away instead of up to a day later.
+- A custom language file without `language.name` appears in the language list under its code instead of under the name of its fallback language.
 
 #### Security
 - TrayReveal loads Windows libraries only from the system folder, so a planted DLL next to the program (for example in the Downloads folder) is no longer loaded.
+- Internal hardening: placeholders in texts are filled in a single pass, so a value from another program or from a release tag that contains a placeholder such as `{count}` is never replaced itself.
 
 ### Deutsch
 
@@ -36,9 +38,11 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - Ändert Windows die Einstellungen der Tray-Icons ohne Pause, wendet TrayReveal seine Einstellungen jetzt nach spätestens 3 Sekunden an, statt auf die nächste regelmäßige Prüfung zu warten, die bis zu 15 Minuten dauern konnte.
 - Benachrichtigungen über Icons, die TrayReveal direkt beim Start einblendet, und der Hinweis, dass auf die Einstellungen der Tray-Icons nicht zugegriffen werden kann, erscheinen jetzt; bisher wurden sie verschickt, bevor das eigene Tray-Icon existierte, und gingen verloren.
 - Wird **Nach Updates suchen** abgeschaltet, während gerade geprüft wird, erscheint danach kein Update-Hinweis mehr, und nach dem Wiedereinschalten wird ein schon gefundenes Update sofort angezeigt statt erst bis zu einen Tag später.
+- Eine eigene Sprachdatei ohne `language.name` erscheint in der Sprachliste unter ihrem Code statt unter dem Namen ihrer Rückfallsprache.
 
 #### Sicherheit
 - TrayReveal lädt Windows-Bibliotheken nur noch aus dem Systemordner; eine neben dem Programm abgelegte DLL (z. B. im Download-Ordner) wird nicht mehr geladen.
+- Interne Härtung: Platzhalter in Texten werden in einem Durchgang ausgefüllt, sodass ein Wert aus einem anderen Programm oder aus einem Release-Tag, der einen Platzhalter wie `{count}` enthält, nie selbst ersetzt wird.
 
 ## [1.1.6] - 2026-12-05
 
