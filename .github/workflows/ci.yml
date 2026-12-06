@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,6 +32,9 @@ jobs:
 
       - name: Test
         run: cargo test --locked
+
+      - name: Build
+        run: cargo build --release --locked
 
       - name: Check third-party licenses
         uses: TripleT3005/TripleT3005/actions/third-party-licenses@main
