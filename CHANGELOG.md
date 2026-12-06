@@ -17,6 +17,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - TrayReveal no longer freezes when a tray program is started from a network share that is offline; it skips network paths when it checks whether programs still exist.
 - The "Tray icon shown" notification only appears when TrayReveal actually showed the icon, no longer for new icons that Windows already shows on the taskbar by itself.
 - If Windows keeps changing the tray icon settings without a pause, TrayReveal now applies its settings after at most 3 seconds instead of waiting for the next periodic check, which could take up to 15 minutes.
+- Switching off **Check for updates** while a check is running no longer shows an update notification afterwards, and switching it on again shows an update that was already found right away instead of up to a day later.
 
 #### Security
 - TrayReveal loads Windows libraries only from the system folder, so a planted DLL next to the program (for example in the Downloads folder) is no longer loaded.
@@ -32,6 +33,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - TrayReveal hängt nicht mehr, wenn ein Tray-Programm von einer nicht erreichbaren Netzwerkfreigabe gestartet wurde; bei Netzwerkpfaden prüft es nicht mehr, ob das Programm noch existiert.
 - Die Benachrichtigung „Tray-Icon eingeblendet“ erscheint nur noch, wenn TrayReveal das Icon tatsächlich eingeblendet hat, nicht mehr bei neuen Icons, die Windows schon von sich aus in der Taskleiste zeigt.
 - Ändert Windows die Einstellungen der Tray-Icons ohne Pause, wendet TrayReveal seine Einstellungen jetzt nach spätestens 3 Sekunden an, statt auf die nächste regelmäßige Prüfung zu warten, die bis zu 15 Minuten dauern konnte.
+- Wird **Nach Updates suchen** abgeschaltet, während gerade geprüft wird, erscheint danach kein Update-Hinweis mehr, und nach dem Wiedereinschalten wird ein schon gefundenes Update sofort angezeigt statt erst bis zu einen Tag später.
 
 #### Sicherheit
 - TrayReveal lädt Windows-Bibliotheken nur noch aus dem Systemordner; eine neben dem Programm abgelegte DLL (z. B. im Download-Ordner) wird nicht mehr geladen.
