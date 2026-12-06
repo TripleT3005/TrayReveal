@@ -113,8 +113,9 @@ pub fn run() -> ExitCode {
     update::spawn(window, WM_UPDATE_AVAILABLE, || {
         Settings::load().check_updates
     });
-    state.synchronize();
+    // Notifications modify the tray icon, so it has to exist before the first synchronization.
     state.tray.add(WM_TRAY);
+    state.synchronize();
     STATE.with(|cell| *cell.borrow_mut() = Some(state));
     schedule_synchronization(window);
     unsafe {
