@@ -17,6 +17,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - TrayReveal no longer freezes when a tray program is started from a network share that is offline; it skips network paths when it checks whether programs still exist.
 - The "Tray icon shown" notification only appears when TrayReveal actually showed the icon, no longer for new icons that Windows already shows on the taskbar by itself.
 - If Windows keeps changing the tray icon settings without a pause, TrayReveal now applies its settings after at most 3 seconds instead of waiting for the next periodic check, which could take up to 15 minutes.
+- Notifications about icons that TrayReveal shows right at its start, and the notice that the tray icon settings cannot be accessed, now appear; until now they were sent before TrayReveal's own tray icon existed and got lost.
 
 #### Security
 - TrayReveal loads Windows libraries only from the system folder, so a planted DLL next to the program (for example in the Downloads folder) is no longer loaded.
@@ -32,6 +33,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 - TrayReveal hängt nicht mehr, wenn ein Tray-Programm von einer nicht erreichbaren Netzwerkfreigabe gestartet wurde; bei Netzwerkpfaden prüft es nicht mehr, ob das Programm noch existiert.
 - Die Benachrichtigung „Tray-Icon eingeblendet“ erscheint nur noch, wenn TrayReveal das Icon tatsächlich eingeblendet hat, nicht mehr bei neuen Icons, die Windows schon von sich aus in der Taskleiste zeigt.
 - Ändert Windows die Einstellungen der Tray-Icons ohne Pause, wendet TrayReveal seine Einstellungen jetzt nach spätestens 3 Sekunden an, statt auf die nächste regelmäßige Prüfung zu warten, die bis zu 15 Minuten dauern konnte.
+- Benachrichtigungen über Icons, die TrayReveal direkt beim Start einblendet, und der Hinweis, dass auf die Einstellungen der Tray-Icons nicht zugegriffen werden kann, erscheinen jetzt; bisher wurden sie verschickt, bevor das eigene Tray-Icon existierte, und gingen verloren.
 
 #### Sicherheit
 - TrayReveal lädt Windows-Bibliotheken nur noch aus dem Systemordner; eine neben dem Programm abgelegte DLL (z. B. im Download-Ordner) wird nicht mehr geladen.
