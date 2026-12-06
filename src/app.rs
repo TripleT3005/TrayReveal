@@ -282,6 +282,10 @@ impl State {
     }
 
     fn announce_update(&mut self) {
+        // The check can still be running when it is switched off.
+        if !self.settings.check_updates {
+            return;
+        }
         self.update = update::available();
         let Some(release) = &self.update else {
             return;
@@ -384,10 +388,12 @@ impl State {
             ID_UNDO => self.undo(),
             ID_CHECK_UPDATES => {
                 self.settings.check_updates = !self.settings.check_updates;
-                if !self.settings.check_updates {
+                self.save();
+                if self.settings.check_updates {
+                    self.announce_update();
+                } else {
                     self.update = None;
                 }
-                self.save();
             }
             ID_DOWNLOAD_UPDATE => {
                 let url = self
