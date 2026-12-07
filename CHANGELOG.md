@@ -4,7 +4,7 @@ All notable changes to TrayReveal, grouped by version in the style of [Keep a Ch
 
 Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [Keep a Changelog](https://keepachangelog.com/de/). Der Abschnitt einer Version wird als ihre Release-Notizen verwendet. Änderungen auf `main`, die noch nicht veröffentlicht sind, stehen unter [Unreleased] und wandern mit der nächsten Version in deren Abschnitt.
 
-## [Unreleased]
+## [1.1.7] - 2026-12-07
 
 ### English
 
