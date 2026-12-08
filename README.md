@@ -81,7 +81,7 @@ With **Check for updates** turned on, TrayReveal checks shortly after the start 
 
 ### How it works
 Windows stores the visibility of each tray icon per user under `HKCU\Control Panel\NotifyIconSettings`, one subkey per icon. The value `IsPromoted` decides whether the icon is shown on the taskbar (`1`) or hidden in the overflow menu (`0`); for icons that were never shown, the value is missing.
-TrayReveal waits for changes to this key (no polling), sets or creates `IsPromoted` according to the chosen mode and leaves everything else untouched. It is the same value the Windows Settings toggle writes, so you can still change single icons there.
+TrayReveal waits for changes to this key and, as a safety net, also checks it every 15 minutes and after the PC wakes from sleep or hibernation. It sets or creates `IsPromoted` according to the chosen mode; **Undo last change** restores the previous state, which can also mean removing the value again. Apart from that, it only removes the entries of programs that have been missing for three days (see [Usage](#usage)) and leaves everything else untouched. It is the same value the Windows Settings toggle writes, so you can still change single icons there.
 
 The registry key is not documented by Microsoft and may change with future Windows updates. If its layout changes, TrayReveal does nothing instead of guessing.
 
@@ -93,7 +93,7 @@ The registry key is not documented by Microsoft and may change with future Windo
 <!-- web:skip -->
 
 ### Building
-TrayReveal is written in Rust and only depends on the official Windows API bindings.
+TrayReveal is written in Rust and depends only on the official Windows API bindings (`windows-sys`) and on `serde_json`, which reads the release information from GitHub for the update check.
 
 ```
 cargo build --release
@@ -193,7 +193,7 @@ Ist **Nach Updates suchen** eingeschaltet, prüft TrayReveal kurz nach dem Start
 
 ### Funktionsweise
 Windows speichert die Sichtbarkeit jedes Tray-Icons pro Benutzer unter `HKCU\Control Panel\NotifyIconSettings`, ein Unterschlüssel pro Icon. Der Wert `IsPromoted` legt fest, ob das Icon in der Taskleiste angezeigt (`1`) oder im Überlaufmenü versteckt wird (`0`); bei Icons, die noch nie angezeigt wurden, fehlt der Wert.
-TrayReveal wartet auf Änderungen an diesem Schlüssel (ohne regelmäßiges Abfragen), setzt oder erzeugt `IsPromoted` je nach gewähltem Modus und lässt alles andere unverändert. Es ist derselbe Wert, den der Schalter in den Windows-Einstellungen schreibt, einzelne Icons lassen sich dort also weiterhin ändern.
+TrayReveal wartet auf Änderungen an diesem Schlüssel und prüft ihn zur Sicherheit zusätzlich alle 15 Minuten und nach dem Aufwachen aus Energiesparmodus oder Ruhezustand. Es setzt oder erzeugt `IsPromoted` je nach gewähltem Modus; **Letzte Änderung rückgängig machen** stellt den vorherigen Zustand wieder her und entfernt den Wert dabei gegebenenfalls wieder. Darüber hinaus entfernt es nur die Einträge von Programmen, die seit drei Tagen fehlen (siehe [Bedienung](#bedienung)), und lässt alles andere unverändert. Es ist derselbe Wert, den der Schalter in den Windows-Einstellungen schreibt, einzelne Icons lassen sich dort also weiterhin ändern.
 
 Der Registry-Schlüssel ist von Microsoft nicht dokumentiert und kann sich mit künftigen Windows-Updates ändern. Ändert sich sein Aufbau, tut TrayReveal nichts, statt zu raten.
 
@@ -205,7 +205,7 @@ Der Registry-Schlüssel ist von Microsoft nicht dokumentiert und kann sich mit k
 <!-- web:skip -->
 
 ### Bauen
-TrayReveal ist in Rust geschrieben und hängt nur von den offiziellen Windows-API-Bindings ab.
+TrayReveal ist in Rust geschrieben und hängt nur von den offiziellen Windows-API-Bindings (`windows-sys`) und von `serde_json` ab, das für die Update-Prüfung die Release-Angaben von GitHub liest.
 
 ```
 cargo build --release
