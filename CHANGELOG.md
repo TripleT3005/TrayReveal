@@ -13,6 +13,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 #### Fixed
 - **Start with Windows** now shows whether TrayReveal really starts with Windows: if autostart was switched off in Task Manager or under Settings → Apps → Startup, the item is no longer checked, and switching it on makes TrayReveal start with Windows again. Uninstalling also removes this Windows setting.
+- Uninstalling while TrayReveal is running no longer leaves `TrayReveal.exe` and the program folder behind: the uninstaller closes TrayReveal and waits until it has exited. It only closes TrayReveal from this installation, so a portable copy in another folder keeps running.
 
 #### Security
 - Updated *serde_json* to 1.0.157, which fixes a crash on specially crafted JSON (RUSTSEC-2026-0650). TrayReveal reads JSON only in the update check, from GitHub.
@@ -25,6 +26,7 @@ Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [K
 
 #### Behoben
 - **Mit Windows starten** zeigt jetzt an, ob TrayReveal wirklich mit Windows startet: Wurde der Autostart im Task-Manager oder unter Einstellungen → Apps → Autostart abgeschaltet, ist der Menüpunkt nicht mehr angehakt, und Einschalten lässt TrayReveal wieder mit Windows starten. Die Deinstallation entfernt auch diese Windows-Einstellung.
+- Die Deinstallation lässt `TrayReveal.exe` und den Programmordner nicht mehr zurück, wenn TrayReveal noch läuft: Sie beendet TrayReveal und wartet, bis es beendet ist. Sie beendet nur TrayReveal aus dieser Installation, eine portable Kopie in einem anderen Ordner läuft weiter.
 
 #### Sicherheit
 - *serde_json* auf 1.0.157 aktualisiert, das einen Absturz bei präpariertem JSON behebt (RUSTSEC-2026-0650). TrayReveal liest JSON nur bei der Update-Prüfung von GitHub.
