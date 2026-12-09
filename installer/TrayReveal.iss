@@ -105,6 +105,13 @@ const
   WaitObject0 = 0;
   StopTimeoutMs = 5000;
 
+// Types
+#if VER < EncodeVer(7, 0, 0)
+// Inno Setup 6, which the GitHub runners provide, has no HANDLE type and only builds 32-bit installers.
+type
+  HANDLE = LongWord;
+#endif
+
 // Windows API
 function OpenProcess(DesiredAccess: DWORD; InheritHandle: BOOL; ProcessId: DWORD): HANDLE;
 external 'OpenProcess@kernel32.dll stdcall';
