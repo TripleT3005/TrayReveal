@@ -95,19 +95,90 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
-; Uninstall
-[UninstallRun]
-Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM {#AppExe}"; Flags: runhidden; RunOnceId: "StopTrayReveal"
-
 ; Code
 [Code]
+// Constants
 const
   StartupApprovedKey = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run';
+  ProcessTerminate = $0001;
+  Synchronize = $00100000;
+  WaitObject0 = 0;
+  StopTimeoutMs = 5000;
 
+// Windows API
+function OpenProcess(DesiredAccess: DWORD; InheritHandle: BOOL; ProcessId: DWORD): HANDLE;
+external 'OpenProcess@kernel32.dll stdcall';
+
+function TerminateProcess(Process: HANDLE; ExitCode: UINT): BOOL;
+external 'TerminateProcess@kernel32.dll stdcall';
+
+function WaitForSingleObject(Handle: HANDLE; Milliseconds: DWORD): DWORD;
+external 'WaitForSingleObject@kernel32.dll stdcall';
+
+function CloseHandle(Handle: HANDLE): BOOL;
+external 'CloseHandle@kernel32.dll stdcall';
+
+// Running program
+procedure StopProcess(ProcessId: DWORD);
+var
+  ProcessHandle: HANDLE;
+begin
+  ProcessHandle := OpenProcess(ProcessTerminate or Synchronize, False, ProcessId);
+  if ProcessHandle = 0 then
+  begin
+    Log(Format('Cannot open process %d: %s', [ProcessId, SysErrorMessage(DLLGetLastError)]));
+    Exit;
+  end;
+  try
+    if not TerminateProcess(ProcessHandle, 1) then
+      Log(Format('Cannot stop process %d: %s', [ProcessId, SysErrorMessage(DLLGetLastError)]))
+    else if WaitForSingleObject(ProcessHandle, StopTimeoutMs) <> WaitObject0 then
+      Log(Format('Process %d did not exit in time', [ProcessId]))
+    else
+      Log(Format('Stopped process %d', [ProcessId]));
+  finally
+    CloseHandle(ProcessHandle);
+  end;
+end;
+
+// Stops only processes started from this installation, so that a portable copy keeps running,
+// and waits until they have exited, because the files of a running program cannot be deleted.
+procedure StopInstalledApp;
+var
+  AppPath, ProcessPath: String;
+  Locator, Service, Processes, ProcessItem: Variant;
+  Index: Integer;
+begin
+  AppPath := ExpandConstant('{app}\{#AppExe}');
+  try
+    Locator := CreateOleObject('WbemScripting.SWbemLocator');
+    Service := Locator.ConnectServer('.', 'root\CIMV2');
+    Processes := Service.ExecQuery(
+      'SELECT ProcessId, ExecutablePath FROM Win32_Process WHERE Name = ''{#AppExe}''');
+    for Index := 0 to Processes.Count - 1 do
+    begin
+      ProcessItem := Processes.ItemIndex(Index);
+      if not VarIsNull(ProcessItem.ExecutablePath) then
+      begin
+        ProcessPath := ProcessItem.ExecutablePath;
+        if CompareText(ProcessPath, AppPath) = 0 then
+          StopProcess(ProcessItem.ProcessId);
+      end;
+    end;
+  except
+    Log('Cannot look up running processes: ' + GetExceptionMessage);
+  end;
+end;
+
+// Uninstall
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
-  // Task Manager keeps a disabled autostart here; a [Registry] entry would create the key
-  // that belongs to Windows if it does not exist yet.
-  if CurUninstallStep = usPostUninstall then
-    RegDeleteValue(HKEY_CURRENT_USER, StartupApprovedKey, '{#AppName}');
+  case CurUninstallStep of
+    usUninstall:
+      StopInstalledApp;
+    usPostUninstall:
+      // Task Manager keeps a disabled autostart here; a [Registry] entry would create the key
+      // that belongs to Windows if it does not exist yet.
+      RegDeleteValue(HKEY_CURRENT_USER, StartupApprovedKey, '{#AppName}');
+  end;
 end;
