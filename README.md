@@ -56,7 +56,8 @@ Start `TrayReveal.exe`. On the first start it only remembers the icons that alre
 - **Show all icons now / Hide all icons now** – one-time actions; hiding is not available while all icons are always shown
 - **Exceptions** – lists the apps with their icons; apps marked with a red cross always stay hidden, clicking them again shows them again (except in Off mode)
 - **Undo last change** – reverts the last action from the menu (mode, show/hide all, exceptions) while TrayReveal is running
-- **Check for updates** – checks once a day whether a new version exists and announces it with a notification and the menu item **Download version …**
+- **Check for updates** – checks once a day whether a new version exists and announces it with a notification
+- **TrayReveal x.y.z** – shows the running version and opens the release page; when a new version is known, it reads **Update available: x.y.z**
 - **Notify about new icons**, **Language**, **Start with Windows**, **Quit**
 
 The menu follows the light or dark mode of the taskbar.
@@ -77,7 +78,7 @@ The texts are plain text files named after the language code, e.g. `de.lang` or 
 Language files are read from the `lang` folder next to the program and from `%APPDATA%\TrayReveal\lang`. The second folder needs no administrator rights and its texts take priority, so you can add a language or change single texts there.
 
 #### Updates
-With **Check for updates** turned on, TrayReveal checks shortly after the start and then once a day whether a new version exists and announces it with a notification and the menu item **Download version …**. Updates are never downloaded or installed automatically, the menu only links to the release page.
+With **Check for updates** turned on, TrayReveal checks shortly after the start and then once a day whether a new version exists and announces it with a notification; the menu item with the version number then reads **Update available: …**. Updates are never downloaded or installed automatically, the menu only links to the release page.
 
 ### How it works
 Windows stores the visibility of each tray icon per user under `HKCU\Control Panel\NotifyIconSettings`, one subkey per icon. The value `IsPromoted` decides whether the icon is shown on the taskbar (`1`) or hidden in the overflow menu (`0`); for icons that were never shown, the value is missing.
@@ -168,7 +169,8 @@ Einstellungen wie Modus oder Sprache gelten pro Benutzer und werden vom Installe
 - **Jetzt alle Icons einblenden / ausblenden** – einmalige Aktionen; Ausblenden ist nicht verfügbar, solange immer alle Icons eingeblendet werden
 - **Ausnahmen** – listet die Apps mit ihren Icons; mit rotem X markierte Apps bleiben immer ausgeblendet, ein erneuter Klick blendet sie wieder ein (außer im Modus „Aus“)
 - **Letzte Änderung rückgängig machen** – nimmt die letzte Aktion aus dem Menü zurück (Modus, Alle ein-/ausblenden, Ausnahmen), solange TrayReveal läuft
-- **Nach Updates suchen** – prüft einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis und dem Menüpunkt **Version … herunterladen**
+- **Nach Updates suchen** – prüft einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis
+- **TrayReveal x.y.z** – zeigt die laufende Version und öffnet die Release-Seite; ist eine neue Version bekannt, heißt der Menüpunkt **Update verfügbar: x.y.z**
 - **Hinweis bei neuen Icons**, **Sprache**, **Mit Windows starten**, **Beenden**
 
 Das Menü folgt dem hellen oder dunklen Modus der Taskleiste.
@@ -189,7 +191,7 @@ Die Texte liegen in einfachen Textdateien, benannt nach dem Sprachcode, z. B. `d
 Sprachdateien werden aus dem Ordner `lang` neben dem Programm und aus `%APPDATA%\TrayReveal\lang` gelesen. Der zweite Ordner braucht keine Administratorrechte und seine Texte haben Vorrang, dort kannst du also eine Sprache ergänzen oder einzelne Texte ändern.
 
 #### Updates
-Ist **Nach Updates suchen** eingeschaltet, prüft TrayReveal kurz nach dem Start und danach einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis und dem Menüpunkt **Version … herunterladen**. Updates werden nie automatisch heruntergeladen oder installiert, das Menü verlinkt nur auf die Release-Seite.
+Ist **Nach Updates suchen** eingeschaltet, prüft TrayReveal kurz nach dem Start und danach einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis; der Menüpunkt mit der Versionsnummer heißt dann **Update verfügbar: …**. Updates werden nie automatisch heruntergeladen oder installiert, das Menü verlinkt nur auf die Release-Seite.
 
 ### Funktionsweise
 Windows speichert die Sichtbarkeit jedes Tray-Icons pro Benutzer unter `HKCU\Control Panel\NotifyIconSettings`, ein Unterschlüssel pro Icon. Der Wert `IsPromoted` legt fest, ob das Icon in der Taskleiste angezeigt (`1`) oder im Überlaufmenü versteckt wird (`0`); bei Icons, die noch nie angezeigt wurden, fehlt der Wert.

@@ -24,7 +24,8 @@ menu.autostart = Uruchamiaj z systemem Windows
 menu.quit = Zakończ
 menu.undo = Cofnij ostatnią zmianę
 menu.check_updates = Sprawdzaj aktualizacje
-menu.update_available = Pobierz wersję {version}
+menu.version = TrayReveal {version}
+menu.update_available = Dostępna aktualizacja: {version}
 
 notification.revealed.title = Pokazano ikonę
 notification.revealed.one = Ikona {name} jest teraz widoczna na pasku zadań.

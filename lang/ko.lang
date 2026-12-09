@@ -24,7 +24,8 @@ menu.autostart = Windows 시작 시 실행
 menu.quit = 종료
 menu.undo = 마지막 변경 취소
 menu.check_updates = 업데이트 확인
-menu.update_available = 버전 {version} 다운로드
+menu.version = TrayReveal {version}
+menu.update_available = 업데이트 사용 가능: {version}
 
 notification.revealed.title = 아이콘 표시됨
 notification.revealed.one = 이제 작업 표시줄에 {name}이(가) 표시됩니다.

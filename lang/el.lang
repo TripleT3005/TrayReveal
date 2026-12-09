@@ -24,7 +24,8 @@ menu.autostart = Εκκίνηση με τα Windows
 menu.quit = Έξοδος
 menu.undo = Αναίρεση τελευταίας αλλαγής
 menu.check_updates = Έλεγχος για ενημερώσεις
-menu.update_available = Λήψη έκδοσης {version}
+menu.version = TrayReveal {version}
+menu.update_available = Διαθέσιμη ενημέρωση: {version}
 
 notification.revealed.title = Εμφανίστηκε εικονίδιο
 notification.revealed.one = Το {name} εμφανίζεται πλέον στη γραμμή εργασιών.

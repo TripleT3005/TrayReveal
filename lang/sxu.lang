@@ -25,7 +25,8 @@ menu.autostart = Mit Windows schdardn
 menu.quit = Feierahmd
 menu.undo = Ledsde Änderung rüggängsch machn
 menu.check_updates = Nach Updades guggn
-menu.update_available = Version {version} runnorladn
+menu.version = TrayReveal {version}
+menu.update_available = Update da: {version}
 
 notification.revealed.title = Icon angezeichd
 notification.revealed.one = {name} wird jetze in dor Taskleisde angezeichd.

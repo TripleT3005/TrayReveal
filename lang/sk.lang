@@ -24,7 +24,8 @@ menu.autostart = Spúšťať so systémom Windows
 menu.quit = Ukončiť
 menu.undo = Vrátiť poslednú zmenu
 menu.check_updates = Kontrolovať aktualizácie
-menu.update_available = Stiahnuť verziu {version}
+menu.version = TrayReveal {version}
+menu.update_available = K dispozícii je aktualizácia: {version}
 
 notification.revealed.title = Ikona zobrazená
 notification.revealed.one = Ikona {name} sa teraz zobrazuje na paneli úloh.

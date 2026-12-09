@@ -24,7 +24,8 @@ menu.autostart = Indítás a Windows-zal
 menu.quit = Kilépés
 menu.undo = Utolsó módosítás visszavonása
 menu.check_updates = Frissítések keresése
-menu.update_available = A(z) {version} verzió letöltése
+menu.version = TrayReveal {version}
+menu.update_available = Frissítés érhető el: {version}
 
 notification.revealed.title = Ikon megjelenítve
 notification.revealed.one = {name} mostantól látható a tálcán.

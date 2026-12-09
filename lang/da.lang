@@ -24,7 +24,8 @@ menu.autostart = Start med Windows
 menu.quit = Afslut
 menu.undo = Fortryd seneste ændring
 menu.check_updates = Søg efter opdateringer
-menu.update_available = Download version {version}
+menu.version = TrayReveal {version}
+menu.update_available = Opdatering tilgængelig: {version}
 
 notification.revealed.title = Ikon vist
 notification.revealed.one = {name} vises nu på proceslinjen.

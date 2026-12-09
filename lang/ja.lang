@@ -24,7 +24,8 @@ menu.autostart = Windows の起動時に開始
 menu.quit = 終了
 menu.undo = 最後の変更を元に戻す
 menu.check_updates = 更新を確認
-menu.update_available = バージョン {version} をダウンロード
+menu.version = TrayReveal {version}
+menu.update_available = 更新があります: {version}
 
 notification.revealed.title = アイコンを表示しました
 notification.revealed.one = {name} がタスク バーに表示されるようになりました。

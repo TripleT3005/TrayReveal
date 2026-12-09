@@ -24,7 +24,8 @@ menu.autostart = Käivita koos Windowsiga
 menu.quit = Välju
 menu.undo = Võta viimane muudatus tagasi
 menu.check_updates = Otsi värskendusi
-menu.update_available = Laadi alla versioon {version}
+menu.version = TrayReveal {version}
+menu.update_available = Värskendus saadaval: {version}
 
 notification.revealed.title = Ikoon kuvatud
 notification.revealed.one = {name} on nüüd tegumiribal nähtav.

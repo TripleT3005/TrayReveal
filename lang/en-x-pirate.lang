@@ -24,7 +24,8 @@ menu.autostart = Set sail with Windows
 menu.quit = Abandon ship
 menu.undo = Belay that last order
 menu.check_updates = Scan the horizon fer updates
-menu.update_available = Plunder version {version}
+menu.version = TrayReveal {version}
+menu.update_available = New ship spotted: {version}
 
 notification.revealed.title = Colours hoisted!
 notification.revealed.one = Arr! {name} now flies on the taskbar.
