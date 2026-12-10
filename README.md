@@ -43,7 +43,7 @@ The installer accepts the usual Inno Setup parameters, e.g. for a silent install
 
 Example: `TrayReveal-1.1.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /ALLUSERS /TASKS="autostart"`
 
-Settings such as the mode or the language are stored per user and are not set by the installer. Uninstalling removes the program and the autostart entry but keeps the settings in `HKCU\Software\TrayReveal`.
+Settings such as the mode or the language are stored per user and are not set by the installer. Uninstalling closes TrayReveal if it runs from this installation, removes the program and the autostart entry but keeps the settings in `HKCU\Software\TrayReveal`. A portable copy that runs from another folder keeps running.
 
 ### Usage
 Start `TrayReveal.exe`. On the first start it only remembers the icons that already exist and changes nothing. Right-click (or left-click) its tray icon for the menu:
@@ -156,7 +156,7 @@ Der Installer versteht die üblichen Inno-Setup-Parameter, z. B. für eine still
 
 Beispiel: `TrayReveal-1.1.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /ALLUSERS /TASKS="autostart"`
 
-Einstellungen wie Modus oder Sprache gelten pro Benutzer und werden vom Installer nicht gesetzt. Die Deinstallation entfernt das Programm und den Autostart-Eintrag, lässt die Einstellungen in `HKCU\Software\TrayReveal` aber stehen.
+Einstellungen wie Modus oder Sprache gelten pro Benutzer und werden vom Installer nicht gesetzt. Die Deinstallation beendet TrayReveal, wenn es aus dieser Installation läuft, entfernt das Programm und den Autostart-Eintrag, lässt die Einstellungen in `HKCU\Software\TrayReveal` aber stehen. Eine portable Kopie, die aus einem anderen Ordner läuft, läuft weiter.
 
 ### Bedienung
 `TrayReveal.exe` starten. Beim ersten Start merkt es sich nur die bereits vorhandenen Icons und ändert nichts. Ein Rechtsklick (oder Linksklick) auf das Tray-Icon öffnet das Menü:
