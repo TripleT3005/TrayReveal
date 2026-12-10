@@ -4,6 +4,18 @@ All notable changes to TrayReveal, grouped by version in the style of [Keep a Ch
 
 Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [Keep a Changelog](https://keepachangelog.com/de/). Der Abschnitt einer Version wird als ihre Release-Notizen verwendet. Änderungen auf `main`, die noch nicht veröffentlicht sind, stehen unter [Unreleased] und wandern mit der nächsten Version in deren Abschnitt.
 
+## [Unreleased]
+
+### English
+
+#### Security
+- Updated *serde_json* to 1.0.157, which fixes a crash on specially crafted JSON (RUSTSEC-2026-0650). TrayReveal reads JSON only in the update check, from GitHub.
+
+### Deutsch
+
+#### Sicherheit
+- *serde_json* auf 1.0.157 aktualisiert, das einen Absturz bei präpariertem JSON behebt (RUSTSEC-2026-0650). TrayReveal liest JSON nur bei der Update-Prüfung von GitHub.
+
 ## [1.1.7] - 2026-12-07
 
 ### English
