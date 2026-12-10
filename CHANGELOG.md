@@ -1,20 +1,36 @@
 # Changelog
 
-All notable changes to TrayReveal, grouped by version in the style of [Keep a Changelog](https://keepachangelog.com/). The section of each version is used as its release notes. Changes on `main` that are not released yet are collected under [Unreleased] and move into the section of the next version.
+All notable changes to TrayReveal, grouped by version in the style of [Keep a Changelog](https://keepachangelog.com/). The section of each version is used as its release notes. Changes on `dev` that are not released yet are collected under [Unreleased] and move into the section of the next version.
 
-Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [Keep a Changelog](https://keepachangelog.com/de/). Der Abschnitt einer Version wird als ihre Release-Notizen verwendet. Änderungen auf `main`, die noch nicht veröffentlicht sind, stehen unter [Unreleased] und wandern mit der nächsten Version in deren Abschnitt.
+Alle wichtigen Änderungen an TrayReveal, gegliedert nach Version im Stil von [Keep a Changelog](https://keepachangelog.com/de/). Der Abschnitt einer Version wird als ihre Release-Notizen verwendet. Änderungen auf `dev`, die noch nicht veröffentlicht sind, stehen unter [Unreleased] und wandern mit der nächsten Version in deren Abschnitt.
 
 ## [Unreleased]
 
 ### English
 
+#### Added
+- The tray menu shows the version of TrayReveal at the bottom and opens the page of the latest release; when a newer version is available, the item reads **Update available: x.y.z**. It replaces the item **Download version …**.
+
+#### Fixed
+- **Start with Windows** now shows whether TrayReveal really starts with Windows: if autostart was switched off in Task Manager or under Settings → Apps → Startup, the item is no longer checked, and switching it on makes TrayReveal start with Windows again. Uninstalling also removes this Windows setting.
+- Uninstalling while TrayReveal is running no longer leaves `TrayReveal.exe` and the program folder behind: the uninstaller closes TrayReveal and waits until it has exited. It only closes TrayReveal from this installation, so a portable copy in another folder keeps running.
+
 #### Security
 - Updated *serde_json* to 1.0.157, which fixes a crash on specially crafted JSON (RUSTSEC-2026-0650). TrayReveal reads JSON only in the update check, from GitHub.
+- The update check only reads the version number from GitHub's answer and no longer takes a link from it.
 
 ### Deutsch
 
+#### Neu
+- Das Tray-Menü zeigt unten die Version von TrayReveal und öffnet die Seite des neuesten Releases; gibt es eine neuere Version, heißt der Menüpunkt **Update verfügbar: x.y.z**. Er ersetzt den Menüpunkt **Version … herunterladen**.
+
+#### Behoben
+- **Mit Windows starten** zeigt jetzt an, ob TrayReveal wirklich mit Windows startet: Wurde der Autostart im Task-Manager oder unter Einstellungen → Apps → Autostart abgeschaltet, ist der Menüpunkt nicht mehr angehakt, und Einschalten lässt TrayReveal wieder mit Windows starten. Die Deinstallation entfernt auch diese Windows-Einstellung.
+- Die Deinstallation lässt `TrayReveal.exe` und den Programmordner nicht mehr zurück, wenn TrayReveal noch läuft: Sie beendet TrayReveal und wartet, bis es beendet ist. Sie beendet nur TrayReveal aus dieser Installation, eine portable Kopie in einem anderen Ordner läuft weiter.
+
 #### Sicherheit
 - *serde_json* auf 1.0.157 aktualisiert, das einen Absturz bei präpariertem JSON behebt (RUSTSEC-2026-0650). TrayReveal liest JSON nur bei der Update-Prüfung von GitHub.
+- Die Update-Prüfung liest aus der Antwort von GitHub nur noch die Versionsnummer und übernimmt daraus keinen Link mehr.
 
 ## [1.1.7] - 2026-12-07
 
