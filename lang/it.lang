@@ -24,7 +24,8 @@ menu.autostart = Avvia con Windows
 menu.quit = Esci
 menu.undo = Annulla l'ultima modifica
 menu.check_updates = Cerca aggiornamenti
-menu.update_available = Scarica la versione {version}
+menu.version = TrayReveal {version}
+menu.update_available = Aggiornamento disponibile: {version}
 
 notification.revealed.title = Icona visualizzata
 notification.revealed.one = {name} è ora visibile sulla barra delle applicazioni.

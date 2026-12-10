@@ -24,7 +24,8 @@ menu.autostart = Pornește odată cu Windows
 menu.quit = Ieșire
 menu.undo = Anulează ultima modificare
 menu.check_updates = Caută actualizări
-menu.update_available = Descarcă versiunea {version}
+menu.version = TrayReveal {version}
+menu.update_available = Actualizare disponibilă: {version}
 
 notification.revealed.title = Pictogramă afișată
 notification.revealed.one = Pictograma {name} este acum afișată în bara de activități.

@@ -24,7 +24,8 @@ menu.autostart = sʍopuıʍ ɥʇıʍ ʇɹɐʇs
 menu.quit = ʇınb
 menu.undo = ǝƃuɐɥɔ ʇsɐl opun
 menu.check_updates = sǝʇɐpdn ɹoɟ ʞɔǝɥɔ
-menu.update_available = {version} uoısɹǝʌ pɐoluʍop
+menu.version = {version} lɐǝʌǝɹʎɐɹʇ
+menu.update_available = {version} :ǝlqɐlıɐʌɐ ǝʇɐpdn
 
 notification.revealed.title = uʍoɥs uoɔı ʎɐɹʇ
 notification.revealed.one = ˙ɹɐqʞsɐʇ ǝɥʇ uo uʍoɥs ʍou sı {name}

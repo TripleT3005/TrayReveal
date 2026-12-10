@@ -25,7 +25,8 @@ menu.autostart = Mit Windows starten
 menu.quit = Afsluten
 menu.undo = Leste Ännern torüchnehmen
 menu.check_updates = Na Updates kieken
-menu.update_available = Version {version} daalladen
+menu.version = TrayReveal {version}
+menu.update_available = Update dor: {version}
 
 notification.revealed.title = Icon wiest
 notification.revealed.one = {name} warrt nu in de Taskbalken wiest.

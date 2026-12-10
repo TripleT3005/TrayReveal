@@ -24,7 +24,8 @@ menu.autostart = Rise with Windows
 menu.quit = Exeunt
 menu.undo = Undo thy last deed
 menu.check_updates = Seek tidings of updates
-menu.update_available = Fetch version {version}
+menu.version = TrayReveal {version}
+menu.update_available = Tidings of an update: {version}
 
 notification.revealed.title = An icon revealed
 notification.revealed.one = Hark! {name} doth now appear upon the taskbar.

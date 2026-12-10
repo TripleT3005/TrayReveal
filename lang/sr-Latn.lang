@@ -24,7 +24,8 @@ menu.autostart = Pokreni sa sistemom Windows
 menu.quit = Izađi
 menu.undo = Opozovi poslednju promenu
 menu.check_updates = Proveravaj ažuriranja
-menu.update_available = Preuzmi verziju {version}
+menu.version = TrayReveal {version}
+menu.update_available = Dostupno je ažuriranje: {version}
 
 notification.revealed.title = Ikona prikazana
 notification.revealed.one = Ikona {name} se sada prikazuje na traci zadataka.

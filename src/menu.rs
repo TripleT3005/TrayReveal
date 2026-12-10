@@ -26,7 +26,7 @@ pub const ID_AUTOSTART: u32 = 13;
 pub const ID_QUIT: u32 = 14;
 pub const ID_UNDO: u32 = 15;
 pub const ID_CHECK_UPDATES: u32 = 16;
-pub const ID_DOWNLOAD_UPDATE: u32 = 17;
+pub const ID_VERSION: u32 = 17;
 pub const ID_LANGUAGE_AUTOMATIC: u32 = 100;
 pub const ID_LANGUAGE_FIRST: u32 = 101;
 pub const ID_EXCEPTION_FIRST: u32 = 1000;
@@ -42,7 +42,6 @@ pub struct MenuModel {
     pub exceptions: Vec<bool>,
     pub right_to_left: bool,
     pub can_undo: bool,
-    pub update: Option<String>,
 }
 
 pub struct MenuToggles {
@@ -67,7 +66,7 @@ pub struct MenuTexts {
     pub quit: String,
     pub undo: String,
     pub check_updates: String,
-    pub download_update: String,
+    pub version: String,
 }
 
 impl MenuModel {
@@ -168,9 +167,7 @@ fn build_menu(model: &MenuModel, bitmaps: &mut Vec<MenuBitmap>) -> Option<Menu> 
         &texts.check_updates,
     );
     separator(&menu);
-    if model.update.is_some() {
-        append(&menu, MF_STRING, ID_DOWNLOAD_UPDATE, &texts.download_update);
-    }
+    append(&menu, MF_STRING, ID_VERSION, &texts.version);
     append(&menu, MF_STRING, ID_QUIT, &texts.quit);
     Some(menu)
 }
@@ -319,7 +316,83 @@ fn index(command: u32, first: u32) -> Option<usize> {
 // Tests
 #[cfg(test)]
 mod tests {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        GetMenuItemCount, GetMenuItemID, GetMenuStringW, MF_BYPOSITION,
+    };
+
     use super::*;
+
+    const SEPARATOR: u32 = 0;
+
+    fn model() -> MenuModel {
+        let text = |value: &str| value.to_owned();
+        MenuModel {
+            texts: MenuTexts {
+                mode_off: text("Off"),
+                mode_new_icons: text("Show new icons"),
+                mode_all_icons: text("Always show all icons"),
+                show_all: text("Show all icons now"),
+                hide_all: text("Hide all icons now"),
+                exceptions: text("Exceptions"),
+                exceptions_hint: text("Marked apps always stay hidden"),
+                exceptions_empty: text("No tray icons found"),
+                notifications: text("Notify about new icons"),
+                language: text("Language"),
+                language_automatic: text("Automatic"),
+                autostart: text("Start with Windows"),
+                quit: text("Quit"),
+                undo: text("Undo last change"),
+                check_updates: text("Check for updates"),
+                version: text("Update available: 1.2.3"),
+            },
+            mode: Mode::NewIcons,
+            toggles: MenuToggles {
+                notifications: true,
+                autostart: false,
+                check_updates: true,
+            },
+            language: None,
+            languages: Vec::new(),
+            apps: Vec::new(),
+            exceptions: Vec::new(),
+            right_to_left: false,
+            can_undo: false,
+        }
+    }
+
+    fn items(menu: &Menu) -> Vec<(u32, String)> {
+        let count = unsafe { GetMenuItemCount(menu.0) };
+        (0..count)
+            .map(|position| {
+                let mut text = [0_u16; 64];
+                let length = unsafe {
+                    GetMenuStringW(
+                        menu.0,
+                        u32::try_from(position).unwrap(),
+                        text.as_mut_ptr(),
+                        64,
+                        MF_BYPOSITION,
+                    )
+                };
+                let length = usize::try_from(length).unwrap();
+                let id = unsafe { GetMenuItemID(menu.0, position) };
+                (id, String::from_utf16_lossy(&text[..length]))
+            })
+            .collect()
+    }
+
+    #[test]
+    fn shows_the_version_between_the_update_check_and_quit() {
+        let menu = build_menu(&model(), &mut Vec::new()).unwrap();
+        let items = items(&menu);
+        let bottom = &items[items.len() - 4..];
+        assert_eq!(
+            bottom.iter().map(|(id, _)| *id).collect::<Vec<_>>(),
+            [ID_CHECK_UPDATES, SEPARATOR, ID_VERSION, ID_QUIT]
+        );
+        assert_eq!(bottom[2].1, "Update available: 1.2.3");
+        assert_eq!(bottom[3].1, "Quit");
+    }
 
     fn app(name: &str, tooltip: &str) -> InstalledApp {
         InstalledApp {

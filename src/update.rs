@@ -23,8 +23,7 @@ const GITHUB_PREFIX: &str = "https://github.com/";
 const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 const ACCEPT_HEADER: &str = "Accept: application/vnd.github+json";
 pub const RELEASES_URL: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/releases/latest");
-const RELEASE_URL_PREFIX: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/releases/");
-const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 const FIRST_DELAY: Duration = Duration::from_secs(60);
 const INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
 const TIMEOUT_MS: i32 = 15_000;
@@ -32,12 +31,6 @@ const MAX_RESPONSE: usize = 512 * 1024;
 const STATUS_OK: u32 = 200;
 
 // Types
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Release {
-    pub version: String,
-    pub url: String,
-}
-
 struct Handle(*mut c_void);
 
 impl Drop for Handle {
@@ -48,7 +41,7 @@ impl Drop for Handle {
     }
 }
 
-static AVAILABLE: Mutex<Option<Release>> = Mutex::new(None);
+static AVAILABLE: Mutex<Option<String>> = Mutex::new(None);
 
 // Checking
 pub fn spawn(window: HWND, message: u32, enabled: fn() -> bool) {
@@ -57,11 +50,11 @@ pub fn spawn(window: HWND, message: u32, enabled: fn() -> bool) {
         thread::sleep(FIRST_DELAY);
         loop {
             if enabled()
-                && let Some(release) =
-                    fetch_latest().filter(|release| is_newer(&release.version, CURRENT_VERSION))
+                && let Some(version) =
+                    fetch_latest().filter(|version| is_newer(version, CURRENT_VERSION))
             {
                 if let Ok(mut available) = AVAILABLE.lock() {
-                    *available = Some(release);
+                    *available = Some(version);
                 }
                 unsafe {
                     PostMessageW(window as HWND, message, 0, 0);
@@ -72,12 +65,12 @@ pub fn spawn(window: HWND, message: u32, enabled: fn() -> bool) {
     });
 }
 
-pub fn available() -> Option<Release> {
+pub fn available() -> Option<String> {
     AVAILABLE.lock().ok()?.clone()
 }
 
-fn fetch_latest() -> Option<Release> {
-    parse_release(&request()?)
+fn fetch_latest() -> Option<String> {
+    parse_version(&request()?)
 }
 
 fn request() -> Option<String> {
@@ -185,27 +178,20 @@ fn api_path() -> Option<String> {
 }
 
 // Parsing
-fn parse_release(body: &str) -> Option<Release> {
+fn parse_version(body: &str) -> Option<String> {
     let release: Value = serde_json::from_str(body).ok()?;
     let version = release.get("tag_name")?.as_str()?;
-    let version = version.strip_prefix('v').unwrap_or(version).to_owned();
-    let url = release
-        .get("html_url")
-        .and_then(Value::as_str)
-        // Only links to this repository's releases are opened, whatever the response contains.
-        .filter(|url| url.starts_with(RELEASE_URL_PREFIX))
-        .map_or_else(|| RELEASES_URL.to_owned(), str::to_owned);
-    Some(Release { version, url })
+    Some(version.strip_prefix('v').unwrap_or(version).to_owned())
 }
 
 pub fn is_newer(candidate: &str, current: &str) -> bool {
-    match (parse_version(candidate), parse_version(current)) {
+    match (version_numbers(candidate), version_numbers(current)) {
         (Some(candidate), Some(current)) => candidate > current,
         _ => false,
     }
 }
 
-fn parse_version(version: &str) -> Option<[u32; 3]> {
+fn version_numbers(version: &str) -> Option<[u32; 3]> {
     if version.contains('-') {
         return None;
     }
@@ -224,34 +210,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn reads_the_release_from_the_json() {
-        let url = format!("{RELEASE_URL_PREFIX}tag/v1.2.0");
-        let json = format!(
-            r#"{{"author": {{"html_url": "https://github.com/someone", "tag_name": "v9.9.9"}},
-                "html_url" : "{url}", "tag_name":"v1.2.0", "name": "A \"quoted\" é"}}"#
+    fn reads_the_version_from_the_json() {
+        let json = r#"{"author": {"html_url": "https://github.com/someone", "tag_name": "v9.9.9"},
+            "html_url" : "https://example.com/", "tag_name":"v1.2.0", "name": "A \"quoted\" é"}"#;
+        assert_eq!(parse_version(json).as_deref(), Some("1.2.0"));
+        assert_eq!(
+            parse_version(r#"{"tag_name": "1.2.0"}"#).as_deref(),
+            Some("1.2.0")
         );
-        let expected = Release {
-            version: "1.2.0".to_owned(),
-            url,
-        };
-        assert_eq!(parse_release(&json), Some(expected));
-    }
-
-    #[test]
-    fn falls_back_to_the_releases_page_for_foreign_links() {
-        let json = r#"{"tag_name": "1.2.0", "html_url": "https://example.com/releases/"}"#;
-        let release = parse_release(json).expect("the release has a tag");
-        assert_eq!(release.version, "1.2.0");
-        assert_eq!(release.url, RELEASES_URL);
     }
 
     #[test]
     fn rejects_invalid_or_incomplete_json() {
-        assert_eq!(parse_release(""), None);
-        assert_eq!(parse_release(r#"{"tag_name": "v1.2.0""#), None);
-        assert_eq!(parse_release(r#"{"name": "v1.2.0"}"#), None);
-        assert_eq!(parse_release(r#"{"tag_name": 120}"#), None);
-        assert_eq!(parse_release(r#"["tag_name", "v1.2.0"]"#), None);
+        assert_eq!(parse_version(""), None);
+        assert_eq!(parse_version(r#"{"tag_name": "v1.2.0""#), None);
+        assert_eq!(parse_version(r#"{"name": "v1.2.0"}"#), None);
+        assert_eq!(parse_version(r#"{"tag_name": 120}"#), None);
+        assert_eq!(parse_version(r#"["tag_name", "v1.2.0"]"#), None);
     }
 
     #[test]
@@ -265,9 +240,8 @@ mod tests {
     #[test]
     #[ignore = "needs network access"]
     fn fetches_the_latest_release() {
-        let release = fetch_latest().expect("the latest release can be fetched");
-        assert!(parse_version(&release.version).is_some());
-        assert!(release.url.starts_with(RELEASE_URL_PREFIX));
+        let version = fetch_latest().expect("the latest release can be fetched");
+        assert!(version_numbers(&version).is_some());
     }
 
     #[test]

@@ -24,7 +24,8 @@ menu.autostart = เริ่มพร้อมกับ Windows
 menu.quit = ออก
 menu.undo = เลิกทำการเปลี่ยนแปลงล่าสุด
 menu.check_updates = ตรวจหาการอัปเดต
-menu.update_available = ดาวน์โหลดเวอร์ชัน {version}
+menu.version = TrayReveal {version}
+menu.update_available = มีการอัปเดต: {version}
 
 notification.revealed.title = แสดงไอคอนแล้ว
 notification.revealed.one = ขณะนี้ {name} แสดงอยู่บนแถบงาน

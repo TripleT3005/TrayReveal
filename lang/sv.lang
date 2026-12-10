@@ -24,7 +24,8 @@ menu.autostart = Starta med Windows
 menu.quit = Avsluta
 menu.undo = Ångra senaste ändringen
 menu.check_updates = Sök efter uppdateringar
-menu.update_available = Ladda ned version {version}
+menu.version = TrayReveal {version}
+menu.update_available = Uppdatering tillgänglig: {version}
 
 notification.revealed.title = Ikon visas
 notification.revealed.one = {name} visas nu i aktivitetsfältet.

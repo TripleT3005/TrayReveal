@@ -25,7 +25,8 @@ menu.autostart = Inbetriebnahme bei Systemstart
 menu.quit = Dienstschluss
 menu.undo = Rückabwicklung der letzten Maßnahme
 menu.check_updates = Prüfung auf Vorliegen einer Neufassung
-menu.update_available = Abruf der Fassung {version} beantragen
+menu.version = TrayReveal in der Fassung {version}
+menu.update_available = Neufassung {version} liegt zum Abruf vor
 
 notification.revealed.title = Bescheid über erfolgte Sichtbarmachung
 notification.revealed.one = Hiermit wird mitgeteilt, dass {name} ab sofort in der Taskleiste zur Anzeige gebracht wird.
