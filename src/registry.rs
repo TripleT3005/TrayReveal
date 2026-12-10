@@ -175,6 +175,11 @@ impl RegistryKey {
         self.set(name, REG_MULTI_SZ, &bytes(&data))
     }
 
+    #[cfg(test)]
+    pub fn set_binary(&self, name: &str, value: &[u8]) -> io::Result<()> {
+        self.set(name, REG_BINARY, value)
+    }
+
     pub fn delete_value(&self, name: &str) -> io::Result<()> {
         let name = to_wide(name);
         match unsafe { RegDeleteValueW(self.0, name.as_ptr()) } {
