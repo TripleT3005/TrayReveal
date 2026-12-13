@@ -24,7 +24,8 @@ menu.autostart = Käynnistä Windowsin mukana
 menu.quit = Lopeta
 menu.undo = Kumoa viimeisin muutos
 menu.check_updates = Tarkista päivitykset
-menu.update_available = Lataa versio {version}
+menu.version = TrayReveal {version}
+menu.update_available = Päivitys saatavilla: {version}
 
 notification.revealed.title = Kuvake näytetään
 notification.revealed.one = {name} näkyy nyt tehtäväpalkissa.

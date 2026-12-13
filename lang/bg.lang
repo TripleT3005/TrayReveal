@@ -24,7 +24,8 @@ menu.autostart = Стартиране с Windows
 menu.quit = Изход
 menu.undo = Отмяна на последната промяна
 menu.check_updates = Проверка за актуализации
-menu.update_available = Изтегляне на версия {version}
+menu.version = TrayReveal {version}
+menu.update_available = Налична е актуализация: {version}
 
 notification.revealed.title = Иконата е показана
 notification.revealed.one = {name} вече се показва в лентата на задачите.

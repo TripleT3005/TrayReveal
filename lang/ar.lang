@@ -25,7 +25,8 @@ menu.autostart = التشغيل مع Windows
 menu.quit = خروج
 menu.undo = التراجع عن آخر تغيير
 menu.check_updates = التحقق من وجود تحديثات
-menu.update_available = تنزيل الإصدار {version}
+menu.version = TrayReveal {version}
+menu.update_available = يتوفر تحديث: {version}
 
 notification.revealed.title = تم إظهار أيقونة
 notification.revealed.one = يظهر {name} الآن على شريط المهام.

@@ -25,7 +25,8 @@ menu.autostart = Mit Windows starta
 menu.quit = Feierobend
 menu.undo = Letzte Änderung rückgängig macha
 menu.check_updates = Nach Updates gucka
-menu.update_available = Version {version} ronderlada
+menu.version = TrayReveal {version}
+menu.update_available = Update do: {version}
 
 notification.revealed.title = Icon azeigt
 notification.revealed.one = {name} wird jetzt en dr Taskleischt azeigt.

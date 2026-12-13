@@ -37,6 +37,7 @@ pub const MENU_QUIT: &str = "menu.quit";
 pub const MENU_UNDO: &str = "menu.undo";
 pub const MENU_CHECK_UPDATES: &str = "menu.check_updates";
 pub const MENU_UPDATE_AVAILABLE: &str = "menu.update_available";
+pub const MENU_VERSION: &str = "menu.version";
 pub const NOTIFICATION_UPDATE_TITLE: &str = "notification.update.title";
 pub const NOTIFICATION_UPDATE_TEXT: &str = "notification.update.text";
 pub const NOTIFICATION_REVEALED_TITLE: &str = "notification.revealed.title";
@@ -46,7 +47,7 @@ pub const NOTIFICATION_ALREADY_RUNNING: &str = "notification.already_running";
 pub const NOTIFICATION_UNAVAILABLE: &str = "notification.unavailable";
 
 #[cfg(test)]
-const KEYS: [&str; 24] = [
+const KEYS: [&str; 25] = [
     LANGUAGE_NAME,
     MENU_MODE_OFF,
     MENU_MODE_NEW_ICONS,
@@ -69,6 +70,7 @@ const KEYS: [&str; 24] = [
     MENU_UNDO,
     MENU_CHECK_UPDATES,
     MENU_UPDATE_AVAILABLE,
+    MENU_VERSION,
     NOTIFICATION_UPDATE_TITLE,
     NOTIFICATION_UPDATE_TEXT,
 ];

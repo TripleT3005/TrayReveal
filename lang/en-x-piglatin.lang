@@ -24,7 +24,8 @@ menu.autostart = Artstay ithway Indowsway
 menu.quit = Uitqay
 menu.undo = Undoway astlay angechay
 menu.check_updates = Eckchay orfay updatesway
-menu.update_available = Ownloadday ersionvay {version}
+menu.version = TrayReveal {version}
+menu.update_available = Updateway availableway: {version}
 
 notification.revealed.title = Aytray iconway ownshay
 notification.revealed.one = {name} isway ownay ownshay onway ethay askbartay.

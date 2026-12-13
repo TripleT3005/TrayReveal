@@ -24,7 +24,8 @@ menu.autostart = Mit Windows starten
 menu.quit = Beenden
 menu.undo = Letzte Änderung rückgängig machen
 menu.check_updates = Nach Updates suchen
-menu.update_available = Version {version} herunterladen
+menu.version = TrayReveal {version}
+menu.update_available = Update verfügbar: {version}
 
 notification.revealed.title = Tray-Icon eingeblendet
 notification.revealed.one = {name} wird jetzt in der Taskleiste angezeigt.

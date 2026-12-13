@@ -24,7 +24,8 @@ menu.autostart = Mulai bersama Windows
 menu.quit = Keluar
 menu.undo = Batalkan perubahan terakhir
 menu.check_updates = Periksa pembaruan
-menu.update_available = Unduh versi {version}
+menu.version = TrayReveal {version}
+menu.update_available = Pembaruan tersedia: {version}
 
 notification.revealed.title = Ikon ditampilkan
 notification.revealed.one = {name} sekarang ditampilkan di bilah tugas.

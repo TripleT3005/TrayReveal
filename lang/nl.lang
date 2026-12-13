@@ -24,7 +24,8 @@ menu.autostart = Starten met Windows
 menu.quit = Afsluiten
 menu.undo = Laatste wijziging ongedaan maken
 menu.check_updates = Controleren op updates
-menu.update_available = Versie {version} downloaden
+menu.version = TrayReveal {version}
+menu.update_available = Update beschikbaar: {version}
 
 notification.revealed.title = Pictogram weergegeven
 notification.revealed.one = {name} wordt nu op de taakbalk weergegeven.

@@ -24,7 +24,8 @@ menu.autostart = Zaženi ob zagonu sistema Windows
 menu.quit = Izhod
 menu.undo = Razveljavi zadnjo spremembo
 menu.check_updates = Preverjaj posodobitve
-menu.update_available = Prenesi različico {version}
+menu.version = TrayReveal {version}
+menu.update_available = Na voljo je posodobitev: {version}
 
 notification.revealed.title = Ikona je prikazana
 notification.revealed.one = Ikona {name} je zdaj prikazana v opravilni vrstici.

@@ -25,7 +25,8 @@ menu.autostart = הפעל עם Windows
 menu.quit = יציאה
 menu.undo = בטל את השינוי האחרון
 menu.check_updates = בדוק אם יש עדכונים
-menu.update_available = הורד את גרסה {version}
+menu.version = TrayReveal {version}
+menu.update_available = זמין עדכון: {version}
 
 notification.revealed.title = סמל מוצג
 notification.revealed.one = {name} מוצג כעת בשורת המשימות.

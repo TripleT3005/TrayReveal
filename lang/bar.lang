@@ -25,7 +25,8 @@ menu.autostart = Mit Windows startn
 menu.quit = Feierobnd
 menu.undo = Letzte Änderung zruckdrahn
 menu.check_updates = Noch Updates schaugn
-menu.update_available = Version {version} owalodn
+menu.version = TrayReveal {version}
+menu.update_available = Update do: {version}
 
 notification.revealed.title = Icon ozoagt
 notification.revealed.one = {name} werd jetz in da Taskleistn ozoagt.

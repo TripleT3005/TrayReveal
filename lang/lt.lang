@@ -24,7 +24,8 @@ menu.autostart = Paleisti kartu su Windows
 menu.quit = Išeiti
 menu.undo = Anuliuoti paskutinį pakeitimą
 menu.check_updates = Ieškoti naujinimų
-menu.update_available = Atsisiųsti versiją {version}
+menu.version = TrayReveal {version}
+menu.update_available = Yra naujinimas: {version}
 
 notification.revealed.title = Piktograma parodyta
 notification.revealed.one = Piktograma {name} dabar rodoma užduočių juostoje.

@@ -24,7 +24,8 @@ menu.autostart = Palaist kopā ar Windows
 menu.quit = Iziet
 menu.undo = Atsaukt pēdējās izmaiņas
 menu.check_updates = Meklēt atjauninājumus
-menu.update_available = Lejupielādēt versiju {version}
+menu.version = TrayReveal {version}
+menu.update_available = Pieejams atjauninājums: {version}
 
 notification.revealed.title = Ikona parādīta
 notification.revealed.one = Ikona {name} tagad tiek rādīta uzdevumjoslā.

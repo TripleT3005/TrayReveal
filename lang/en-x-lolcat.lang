@@ -24,7 +24,8 @@ menu.autostart = START WIF WINDOWZ
 menu.quit = KTHXBAI
 menu.undo = UNDO WUT I DID
 menu.check_updates = CHEK 4 UPDAETZ
-menu.update_available = GIMME VERSHUN {version}
+menu.version = TRAYREVEAL {version}
+menu.update_available = NEW VERSHUN: {version}!!1
 
 notification.revealed.title = I CAN HAS ICON
 notification.revealed.one = OH HAI! {name} IZ ON TEH TASKBAR NAO.

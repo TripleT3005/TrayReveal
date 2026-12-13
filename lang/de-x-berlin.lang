@@ -25,7 +25,8 @@ menu.autostart = Mit Windows starten
 menu.quit = Feierabend
 menu.undo = Letzte Änderung rückjängich machen
 menu.check_updates = Nach Updates kieken
-menu.update_available = Version {version} runterladen
+menu.version = TrayReveal {version}
+menu.update_available = Update da: {version}
 
 notification.revealed.title = Icon anjezeigt
 notification.revealed.one = {name} wird jetze inna Taskleiste anjezeigt.

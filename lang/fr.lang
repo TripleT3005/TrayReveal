@@ -24,7 +24,8 @@ menu.autostart = Lancer au démarrage de Windows
 menu.quit = Quitter
 menu.undo = Annuler la dernière modification
 menu.check_updates = Rechercher les mises à jour
-menu.update_available = Télécharger la version {version}
+menu.version = TrayReveal {version}
+menu.update_available = Mise à jour disponible : {version}
 
 notification.revealed.title = Icône affichée
 notification.revealed.one = {name} est désormais affiché dans la barre des tâches.

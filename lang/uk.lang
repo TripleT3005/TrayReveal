@@ -24,7 +24,8 @@ menu.autostart = Запускати разом із Windows
 menu.quit = Вихід
 menu.undo = Скасувати останню зміну
 menu.check_updates = Перевіряти оновлення
-menu.update_available = Завантажити версію {version}
+menu.version = TrayReveal {version}
+menu.update_available = Доступне оновлення: {version}
 
 notification.revealed.title = Значок показано
 notification.revealed.one = Значок {name} тепер відображається на панелі завдань.

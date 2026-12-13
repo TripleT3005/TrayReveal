@@ -24,7 +24,8 @@ menu.autostart = 隨 Windows 啟動
 menu.quit = 結束
 menu.undo = 復原上一次變更
 menu.check_updates = 檢查更新
-menu.update_available = 下載版本 {version}
+menu.version = TrayReveal {version}
+menu.update_available = 有可用的更新：{version}
 
 notification.revealed.title = 已顯示圖示
 notification.revealed.one = {name} 現在會顯示在工作列上。

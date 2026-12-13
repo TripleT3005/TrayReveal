@@ -24,7 +24,8 @@ menu.autostart = Start with Windows
 menu.quit = Quit
 menu.undo = Undo last change
 menu.check_updates = Check for updates
-menu.update_available = Download version {version}
+menu.version = TrayReveal {version}
+menu.update_available = Update available: {version}
 
 notification.revealed.title = Tray icon shown
 notification.revealed.one = {name} is now shown on the taskbar.

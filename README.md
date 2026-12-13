@@ -43,7 +43,7 @@ The installer accepts the usual Inno Setup parameters, e.g. for a silent install
 
 Example: `TrayReveal-1.1.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /ALLUSERS /TASKS="autostart"`
 
-Settings such as the mode or the language are stored per user and are not set by the installer. Uninstalling removes the program and the autostart entry but keeps the settings in `HKCU\Software\TrayReveal`.
+Settings such as the mode or the language are stored per user and are not set by the installer. Uninstalling closes TrayReveal if it runs from this installation, removes the program and the autostart entry but keeps the settings in `HKCU\Software\TrayReveal`. A portable copy that runs from another folder keeps running.
 
 ### Usage
 Start `TrayReveal.exe`. On the first start it only remembers the icons that already exist and changes nothing. Right-click (or left-click) its tray icon for the menu:
@@ -56,7 +56,8 @@ Start `TrayReveal.exe`. On the first start it only remembers the icons that alre
 - **Show all icons now / Hide all icons now** – one-time actions; hiding is not available while all icons are always shown
 - **Exceptions** – lists the apps with their icons; apps marked with a red cross always stay hidden, clicking them again shows them again (except in Off mode)
 - **Undo last change** – reverts the last action from the menu (mode, show/hide all, exceptions) while TrayReveal is running
-- **Check for updates** – checks once a day whether a new version exists and announces it with a notification and the menu item **Download version …**
+- **Check for updates** – checks once a day whether a new version exists and announces it with a notification
+- **TrayReveal x.y.z** – shows the running version and opens the release page; when a new version is known, it reads **Update available: x.y.z**
 - **Notify about new icons**, **Language**, **Start with Windows**, **Quit**
 
 The menu follows the light or dark mode of the taskbar.
@@ -77,11 +78,11 @@ The texts are plain text files named after the language code, e.g. `de.lang` or 
 Language files are read from the `lang` folder next to the program and from `%APPDATA%\TrayReveal\lang`. The second folder needs no administrator rights and its texts take priority, so you can add a language or change single texts there.
 
 #### Updates
-With **Check for updates** turned on, TrayReveal checks shortly after the start and then once a day whether a new version exists and announces it with a notification and the menu item **Download version …**. Updates are never downloaded or installed automatically, the menu only links to the release page.
+With **Check for updates** turned on, TrayReveal checks shortly after the start and then once a day whether a new version exists and announces it with a notification; the menu item with the version number then reads **Update available: …**. Updates are never downloaded or installed automatically, the menu only links to the release page.
 
 ### How it works
 Windows stores the visibility of each tray icon per user under `HKCU\Control Panel\NotifyIconSettings`, one subkey per icon. The value `IsPromoted` decides whether the icon is shown on the taskbar (`1`) or hidden in the overflow menu (`0`); for icons that were never shown, the value is missing.
-TrayReveal waits for changes to this key (no polling), sets or creates `IsPromoted` according to the chosen mode and leaves everything else untouched. It is the same value the Windows Settings toggle writes, so you can still change single icons there.
+TrayReveal waits for changes to this key and, as a safety net, also checks it every 15 minutes and after the PC wakes from sleep or hibernation. It sets or creates `IsPromoted` according to the chosen mode; **Undo last change** restores the previous state, which can also mean removing the value again. Apart from that, it only removes the entries of programs that have been missing for three days (see [Usage](#usage)) and leaves everything else untouched. It is the same value the Windows Settings toggle writes, so you can still change single icons there.
 
 The registry key is not documented by Microsoft and may change with future Windows updates. If its layout changes, TrayReveal does nothing instead of guessing.
 
@@ -93,7 +94,7 @@ The registry key is not documented by Microsoft and may change with future Windo
 <!-- web:skip -->
 
 ### Building
-TrayReveal is written in Rust and only depends on the official Windows API bindings.
+TrayReveal is written in Rust and depends only on the official Windows API bindings (`windows-sys`) and on `serde_json`, which reads the release information from GitHub for the update check.
 
 ```
 cargo build --release
@@ -155,7 +156,7 @@ Der Installer versteht die üblichen Inno-Setup-Parameter, z. B. für eine still
 
 Beispiel: `TrayReveal-1.1.0-windows-x64-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /ALLUSERS /TASKS="autostart"`
 
-Einstellungen wie Modus oder Sprache gelten pro Benutzer und werden vom Installer nicht gesetzt. Die Deinstallation entfernt das Programm und den Autostart-Eintrag, lässt die Einstellungen in `HKCU\Software\TrayReveal` aber stehen.
+Einstellungen wie Modus oder Sprache gelten pro Benutzer und werden vom Installer nicht gesetzt. Die Deinstallation beendet TrayReveal, wenn es aus dieser Installation läuft, entfernt das Programm und den Autostart-Eintrag, lässt die Einstellungen in `HKCU\Software\TrayReveal` aber stehen. Eine portable Kopie, die aus einem anderen Ordner läuft, läuft weiter.
 
 ### Bedienung
 `TrayReveal.exe` starten. Beim ersten Start merkt es sich nur die bereits vorhandenen Icons und ändert nichts. Ein Rechtsklick (oder Linksklick) auf das Tray-Icon öffnet das Menü:
@@ -168,7 +169,8 @@ Einstellungen wie Modus oder Sprache gelten pro Benutzer und werden vom Installe
 - **Jetzt alle Icons einblenden / ausblenden** – einmalige Aktionen; Ausblenden ist nicht verfügbar, solange immer alle Icons eingeblendet werden
 - **Ausnahmen** – listet die Apps mit ihren Icons; mit rotem X markierte Apps bleiben immer ausgeblendet, ein erneuter Klick blendet sie wieder ein (außer im Modus „Aus“)
 - **Letzte Änderung rückgängig machen** – nimmt die letzte Aktion aus dem Menü zurück (Modus, Alle ein-/ausblenden, Ausnahmen), solange TrayReveal läuft
-- **Nach Updates suchen** – prüft einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis und dem Menüpunkt **Version … herunterladen**
+- **Nach Updates suchen** – prüft einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis
+- **TrayReveal x.y.z** – zeigt die laufende Version und öffnet die Release-Seite; ist eine neue Version bekannt, heißt der Menüpunkt **Update verfügbar: x.y.z**
 - **Hinweis bei neuen Icons**, **Sprache**, **Mit Windows starten**, **Beenden**
 
 Das Menü folgt dem hellen oder dunklen Modus der Taskleiste.
@@ -189,11 +191,11 @@ Die Texte liegen in einfachen Textdateien, benannt nach dem Sprachcode, z. B. `d
 Sprachdateien werden aus dem Ordner `lang` neben dem Programm und aus `%APPDATA%\TrayReveal\lang` gelesen. Der zweite Ordner braucht keine Administratorrechte und seine Texte haben Vorrang, dort kannst du also eine Sprache ergänzen oder einzelne Texte ändern.
 
 #### Updates
-Ist **Nach Updates suchen** eingeschaltet, prüft TrayReveal kurz nach dem Start und danach einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis und dem Menüpunkt **Version … herunterladen**. Updates werden nie automatisch heruntergeladen oder installiert, das Menü verlinkt nur auf die Release-Seite.
+Ist **Nach Updates suchen** eingeschaltet, prüft TrayReveal kurz nach dem Start und danach einmal täglich, ob es eine neue Version gibt, und meldet sie mit einem Hinweis; der Menüpunkt mit der Versionsnummer heißt dann **Update verfügbar: …**. Updates werden nie automatisch heruntergeladen oder installiert, das Menü verlinkt nur auf die Release-Seite.
 
 ### Funktionsweise
 Windows speichert die Sichtbarkeit jedes Tray-Icons pro Benutzer unter `HKCU\Control Panel\NotifyIconSettings`, ein Unterschlüssel pro Icon. Der Wert `IsPromoted` legt fest, ob das Icon in der Taskleiste angezeigt (`1`) oder im Überlaufmenü versteckt wird (`0`); bei Icons, die noch nie angezeigt wurden, fehlt der Wert.
-TrayReveal wartet auf Änderungen an diesem Schlüssel (ohne regelmäßiges Abfragen), setzt oder erzeugt `IsPromoted` je nach gewähltem Modus und lässt alles andere unverändert. Es ist derselbe Wert, den der Schalter in den Windows-Einstellungen schreibt, einzelne Icons lassen sich dort also weiterhin ändern.
+TrayReveal wartet auf Änderungen an diesem Schlüssel und prüft ihn zur Sicherheit zusätzlich alle 15 Minuten und nach dem Aufwachen aus Energiesparmodus oder Ruhezustand. Es setzt oder erzeugt `IsPromoted` je nach gewähltem Modus; **Letzte Änderung rückgängig machen** stellt den vorherigen Zustand wieder her und entfernt den Wert dabei gegebenenfalls wieder. Darüber hinaus entfernt es nur die Einträge von Programmen, die seit drei Tagen fehlen (siehe [Bedienung](#bedienung)), und lässt alles andere unverändert. Es ist derselbe Wert, den der Schalter in den Windows-Einstellungen schreibt, einzelne Icons lassen sich dort also weiterhin ändern.
 
 Der Registry-Schlüssel ist von Microsoft nicht dokumentiert und kann sich mit künftigen Windows-Updates ändern. Ändert sich sein Aufbau, tut TrayReveal nichts, statt zu raten.
 
@@ -205,7 +207,7 @@ Der Registry-Schlüssel ist von Microsoft nicht dokumentiert und kann sich mit k
 <!-- web:skip -->
 
 ### Bauen
-TrayReveal ist in Rust geschrieben und hängt nur von den offiziellen Windows-API-Bindings ab.
+TrayReveal ist in Rust geschrieben und hängt nur von den offiziellen Windows-API-Bindings (`windows-sys`) und von `serde_json` ab, das für die Update-Prüfung die Release-Angaben von GitHub liest.
 
 ```
 cargo build --release

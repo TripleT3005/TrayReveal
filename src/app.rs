@@ -20,15 +20,15 @@ use crate::autostart;
 use crate::engine::Mode;
 use crate::i18n::{self, Translations};
 use crate::menu::{
-    self, ID_AUTOSTART, ID_CHECK_UPDATES, ID_DOWNLOAD_UPDATE, ID_EXCEPTION_FIRST, ID_HIDE_ALL,
-    ID_LANGUAGE_AUTOMATIC, ID_LANGUAGE_FIRST, ID_MODE_ALL_ICONS, ID_MODE_NEW_ICONS, ID_MODE_OFF,
-    ID_NOTIFICATIONS, ID_QUIT, ID_SHOW_ALL, ID_UNDO, MenuModel, MenuTexts, MenuToggles,
+    self, ID_AUTOSTART, ID_CHECK_UPDATES, ID_EXCEPTION_FIRST, ID_HIDE_ALL, ID_LANGUAGE_AUTOMATIC,
+    ID_LANGUAGE_FIRST, ID_MODE_ALL_ICONS, ID_MODE_NEW_ICONS, ID_MODE_OFF, ID_NOTIFICATIONS,
+    ID_QUIT, ID_SHOW_ALL, ID_UNDO, ID_VERSION, MenuModel, MenuTexts, MenuToggles,
 };
 use crate::settings::Settings;
 use crate::sync::{self, Previous};
 use crate::theme;
 use crate::tray::TrayIcon;
-use crate::update::{self, Release};
+use crate::update;
 use crate::wide::{from_wide, to_wide};
 
 // Constants
@@ -63,7 +63,7 @@ struct State {
     translations: Translations,
     unavailable: bool,
     undo: Option<Undo>,
-    update: Option<Release>,
+    update: Option<String>,
 }
 
 struct Undo {
@@ -287,13 +287,12 @@ impl State {
             return;
         }
         self.update = update::available();
-        let Some(release) = &self.update else {
+        let Some(version) = self.update.clone() else {
             return;
         };
-        if self.settings.notified_version.as_ref() == Some(&release.version) {
+        if self.settings.notified_version.as_ref() == Some(&version) {
             return;
         }
-        let version = release.version.clone();
         let title = self.translations.text(i18n::NOTIFICATION_UPDATE_TITLE);
         let text = self
             .translations
@@ -395,13 +394,7 @@ impl State {
                     self.update = None;
                 }
             }
-            ID_DOWNLOAD_UPDATE => {
-                let url = self
-                    .update
-                    .as_ref()
-                    .map_or(update::RELEASES_URL, |release| release.url.as_str());
-                open_url(url);
-            }
+            ID_VERSION => open_url(update::RELEASES_URL),
             ID_NOTIFICATIONS => {
                 self.settings.notifications = !self.settings.notifications;
                 self.save();
@@ -466,12 +459,16 @@ impl State {
                 quit: text(i18n::MENU_QUIT),
                 undo: text(i18n::MENU_UNDO),
                 check_updates: text(i18n::MENU_CHECK_UPDATES),
-                download_update: self.update.as_ref().map_or_else(String::new, |release| {
-                    self.translations.format(
-                        i18n::MENU_UPDATE_AVAILABLE,
-                        &[("version", &release.version)],
-                    )
-                }),
+                version: self.update.as_ref().map_or_else(
+                    || {
+                        self.translations
+                            .format(i18n::MENU_VERSION, &[("version", update::CURRENT_VERSION)])
+                    },
+                    |version| {
+                        self.translations
+                            .format(i18n::MENU_UPDATE_AVAILABLE, &[("version", version)])
+                    },
+                ),
             },
             mode: self.settings.mode,
             toggles: MenuToggles {
@@ -488,8 +485,6 @@ impl State {
             apps,
             right_to_left: self.translations.is_right_to_left(),
             can_undo: self.undo.is_some(),
-
-            update: self.update.as_ref().map(|release| release.version.clone()),
         }
     }
 }

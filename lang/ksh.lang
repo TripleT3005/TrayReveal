@@ -25,7 +25,8 @@ menu.autostart = Met Windows starte
 menu.quit = Fierovend
 menu.undo = Letzte Änderung zoröckdrihe
 menu.check_updates = Noh Updates luure
-menu.update_available = Version {version} eraflade
+menu.version = TrayReveal {version}
+menu.update_available = Update do: {version}
 
 notification.revealed.title = Icon aanjezeich
 notification.revealed.one = {name} weed jetz en d'r Taskleiß aanjezeich.

@@ -24,7 +24,8 @@ menu.autostart = Запускать вместе с Windows
 menu.quit = Выход
 menu.undo = Отменить последнее изменение
 menu.check_updates = Проверять обновления
-menu.update_available = Скачать версию {version}
+menu.version = TrayReveal {version}
+menu.update_available = Доступно обновление: {version}
 
 notification.revealed.title = Значок показан
 notification.revealed.one = Значок {name} теперь отображается на панели задач.

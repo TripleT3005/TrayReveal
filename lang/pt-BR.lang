@@ -24,7 +24,8 @@ menu.autostart = Iniciar com o Windows
 menu.quit = Sair
 menu.undo = Desfazer a última alteração
 menu.check_updates = Verificar atualizações
-menu.update_available = Baixar a versão {version}
+menu.version = TrayReveal {version}
+menu.update_available = Atualização disponível: {version}
 
 notification.revealed.title = Ícone exibido
 notification.revealed.one = {name} agora é exibido na barra de tarefas.
